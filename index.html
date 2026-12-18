@@ -342,42 +342,31 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 420px;min-width:0">
 <h2 style="margin:0 0 12px;font-weight:700;font-size:40px;letter-spacing:-1px">견적 받기</h2>
-<p style="margin:0 0 32px;max-width:30em;color:#C9D0DA">아는 만큼만 적어주세요. 간판 종류를 고르면 오른쪽에서 그 종류의 시공 사례를 볼 수 있습니다.</p>
+<p style="margin:0 0 32px;max-width:30em;color:#C9D0DA">성함과 연락처를 남겨주시면 대표가 직접 연락드립니다. 오른쪽에서 간판 종류별 시공 사례도 볼 수 있습니다.</p>
 <div id="quote-form-wrap">
 <form id="quote-form" style="display:flex;flex-direction:column;gap:20px">
-<label style="display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">가게 이름
-<input id="q-name" name="name" placeholder="예: 행복분식" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
 <div style="display:flex;gap:14px;flex-wrap:wrap">
-<label style="flex:1 1 140px;display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">가로 (cm, 100~500)
-<input type="number" min="100" max="500" step="10" id="q-w" name="width" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
-<label style="flex:1 1 140px;display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">세로 (cm, 100~500)
-<input type="number" min="100" max="500" step="10" id="q-h" name="height" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
+<label style="flex:1 1 180px;display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px"><span>성함 <span style="font-size:13px;font-weight:400;color:#C9D0DA">(필수)</span></span>
+<input name="name" required autocomplete="name" placeholder="예: 홍길동" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
+<label style="flex:1 1 180px;display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">가게 이름
+<input name="shop" autocomplete="organization" placeholder="예: 행복분식" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
 </div>
-<fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:500;font-size:15px;margin-bottom:8px">간판 종류</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<button type="button" class="pill" data-kind="channel" aria-pressed="false">채널 간판</button>
-<button type="button" class="pill" data-kind="acrylic" aria-pressed="false">아크릴 간판</button>
-<button type="button" class="pill" data-kind="flex" aria-pressed="true">플렉스 간판</button>
-<button type="button" class="pill" data-kind="blade" aria-pressed="false">돌출 간판</button>
-<button type="button" class="pill" data-kind="aframe" aria-pressed="false">입간판</button>
-<button type="button" class="pill" data-kind="film" aria-pressed="false">유리 썬팅</button>
-<button type="button" class="pill" data-kind="indoor" aria-pressed="false">실내 사인물</button>
-</div></fieldset>
-<fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:500;font-size:15px;margin-bottom:8px">설치 지역</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<button type="button" class="pill" data-region="서울" aria-pressed="true">서울</button>
-<button type="button" class="pill" data-region="경기도" aria-pressed="false">경기도</button>
-</div></fieldset>
-<label style="display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">연락처
-<input type="tel" id="q-tel" name="tel" placeholder="010-0000-0000" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
-<button type="submit" style="font:inherit;font-weight:700;font-size:17px;padding:16px;border-radius:6px;border:0;background:#C62A35;color:#FFFFFF;cursor:pointer;min-height:52px">견적 요청 보내기</button>
+<label style="display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px"><span>연락처 <span style="font-size:13px;font-weight:400;color:#C9D0DA">(필수)</span></span>
+<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">상담 내용
+<textarea name="message" rows="7" placeholder="예)&#10;지역: 서울 은평구 응암동&#10;간판 종류: 채널 간판 (돌출 간판도 고민 중)&#10;설치 위치: 1층 정면, 가로 약 5m&#10;원하는 시기: 1월 중순 오픈 예정&#10;기타: 기존 간판 철거도 필요해요" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF;line-height:1.6;resize:vertical"></textarea>
+<span style="font-size:13px;font-weight:400;color:#C9D0DA">지역, 간판 종류, 설치 위치, 원하는 시기처럼 아는 만큼만 적어주세요. 가게 사진은 카카오톡으로 보내주시면 더 정확합니다.</span></label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p id="quote-error" hidden role="alert" style="margin:0;color:#FFB4B9;font-size:15px"></p>
+<button type="submit" id="quote-submit" style="font:inherit;font-weight:700;font-size:17px;padding:16px;border-radius:6px;border:0;background:#C62A35;color:#FFFFFF;cursor:pointer;min-height:52px">견적 요청 보내기</button>
+<p style="margin:0;font-size:13px;color:#C9D0DA">보내주신 성함과 연락처는 견적 상담에만 사용합니다.</p>
 </form>
 </div>
 <div id="quote-done" hidden>
 <div role="status" style="border:1px solid #3A4A66;border-radius:16px;padding:28px">
 <p style="margin:0 0 6px;font-weight:700;font-size:22px">견적 요청을 보냈습니다</p>
 <p style="margin:0 0 20px;color:#C9D0DA"><span id="sent-line"></span> 확인하는 대로 대표가 직접 연락드립니다.</p>
-<button type="button" id="quote-reset" style="font:inherit;font-size:16px;padding:12px 18px;border-radius:6px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;cursor:pointer">다른 간판도 견적 받기</button>
+<button type="button" id="quote-reset" style="font:inherit;font-size:16px;padding:12px 18px;border-radius:6px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;cursor:pointer">다른 견적도 요청하기</button>
 </div>
 </div>
 </div>
@@ -385,6 +374,15 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
 <p style="margin:0;font-weight:700;font-size:22px"><span id="kind-label">플렉스 간판</span> 시공 사례</p>
 <p style="margin:0;font-size:15px;color:#C9D0DA" aria-live="polite"><span id="slide-counter">1 / 3</span></p>
+</div>
+<div role="group" aria-label="간판 종류" style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" class="pill" data-kind="channel" aria-pressed="false">채널 간판</button>
+<button type="button" class="pill" data-kind="acrylic" aria-pressed="false">아크릴 간판</button>
+<button type="button" class="pill" data-kind="flex" aria-pressed="true">플렉스 간판</button>
+<button type="button" class="pill" data-kind="blade" aria-pressed="false">돌출 간판</button>
+<button type="button" class="pill" data-kind="aframe" aria-pressed="false">입간판</button>
+<button type="button" class="pill" data-kind="film" aria-pressed="false">유리 썬팅</button>
+<button type="button" class="pill" data-kind="indoor" aria-pressed="false">실내 사인물</button>
 </div>
 <div role="region" aria-roledescription="carousel" aria-label="종류별 시공 사진" style="position:relative;width:100%;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden;background:#E6E9ED">
 <div class="kind-slides" data-kind="channel" style="height:100%" hidden>
@@ -448,7 +446,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <button type="button" id="slide-next" aria-label="다음 사진" style="font:inherit;width:48px;height:48px;border-radius:50%;border:1px solid #3A4A66;background:transparent;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
 </div>
 </div>
-<p style="margin:0;font-size:15px;color:#C9D0DA">왼쪽에서 간판 종류를 고르면 그 종류로 작업한 간판을 넘겨 볼 수 있습니다.</p>
+<p style="margin:0;font-size:15px;color:#C9D0DA">간판 종류를 고르면 그 종류로 작업한 간판을 넘겨 볼 수 있습니다.</p>
 </div>
 </div>
 </section>
@@ -541,31 +539,37 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
       renderSlider();
     });
   });
-  $$('.pill[data-region]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.region = b.getAttribute('data-region');
-      $$('.pill[data-region]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    });
-  });
   function go(i) { var n = slidesOf(state.kind).length || 1; state.slide = (i + n) % n; renderSlider(); }
   $('#slide-prev').addEventListener('click', function () { go(state.slide - 1); });
   $('#slide-next').addEventListener('click', function () { go(state.slide + 1); });
   $$('.dot').forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
 
-  // 크기 입력: 100~500cm
-  function size(v) { var n = Number(v); return v === '' || !n ? '' : String(Math.min(500, Math.max(100, n))); }
-  ['#q-w', '#q-h'].forEach(function (id) {
-    var el = $(id);
-    el.addEventListener('input', function () { if (Number(el.value) > 500) el.value = '500'; });
-    el.addEventListener('blur', function () { el.value = size(el.value); });
-  });
+  // 견적 요청: 구글 앱스 스크립트로 보내면 사장님 Gmail이 signhero@naver.com으로 메일을 보냅니다.
+  // 앱스 스크립트를 웹 앱으로 배포한 뒤 나온 주소를 아래 따옴표 안에 넣으세요. (apps-script/README.md 참고)
+  var SCRIPT_URL = '';
 
-  // 견적 요청 (지금은 화면에서만 접수 완료를 보여줍니다. 실제 접수 연결은 README 참고)
-  $('#quote-form').addEventListener('submit', function (e) {
+  var form = $('#quote-form'), err = $('#quote-error'), btn = $('#quote-submit');
+  function showError(t) { err.textContent = t; err.hidden = false; }
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var w = size($('#q-w').value), h = size($('#q-h').value);
-    $('#sent-line').textContent = state.region + ' 지역 ' + KINDS[state.kind] + (w && h ? ' (' + w + '×' + h + 'cm)' : '') + ' 요청을 받았습니다.';
-    $('#quote-form-wrap').hidden = true; $('#quote-done').hidden = false;
+    var f = form.elements;
+    var name = f.namedItem('name').value.trim(), tel = f.namedItem('tel').value.trim();
+    if (!name || !tel) { showError('성함과 연락처를 적어주세요.'); return; }
+    if (tel.replace(/[^0-9]/g, '').length < 9) { showError('연락처를 다시 확인해 주세요.'); return; }
+    if (!SCRIPT_URL) { showError('지금은 온라인 접수를 준비 중입니다. 010-3886-0990으로 전화나 문자 주세요.'); return; }
+    err.hidden = true; btn.disabled = true; btn.textContent = '보내는 중…';
+    var body = new URLSearchParams({
+      name: name, shop: f.namedItem('shop').value.trim(), tel: tel,
+      message: f.namedItem('message').value.trim(), website: f.namedItem('website').value,
+      page: location.href
+    });
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () {
+        $('#sent-line').textContent = name + '님, 견적 요청을 잘 받았습니다.';
+        form.reset(); $('#quote-form-wrap').hidden = true; $('#quote-done').hidden = false;
+      })
+      .catch(function () { showError('전송에 실패했습니다. 010-3886-0990으로 전화나 문자 주세요.'); })
+      .then(function () { btn.disabled = false; btn.textContent = '견적 요청 보내기'; });
   });
   $('#quote-reset').addEventListener('click', function () { $('#quote-form-wrap').hidden = false; $('#quote-done').hidden = true; });
 

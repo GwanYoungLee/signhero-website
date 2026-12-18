@@ -9,6 +9,7 @@
 index.html          홈페이지 전체 (HTML, CSS, JS가 한 파일에 들어 있음)
 assets/logo.png     메인 로고
 assets/images/      시공 사진, 사장님 사진을 넣을 폴더
+apps-script/        견적 메일 발송용 구글 앱스 스크립트와 설정 방법
 ```
 
 ## 미리 보기
@@ -39,9 +40,9 @@ assets/images/      시공 사진, 사장님 사진을 넣을 폴더
 
 ## 견적 요청 받기
 
-지금 견적 양식은 화면에서 "견적 요청을 보냈습니다"만 보여주고, 실제로 어디로 보내지지는 않습니다.
-실제로 받으려면 `<form id="quote-form">`을 폼 접수 서비스(예: Formspree, Netlify Forms)에 연결하면
-메일(signhero@naver.com)로 들어오게 할 수 있습니다.
+견적 양식은 성함, 가게 이름, 연락처, 상담 내용을 받습니다.
+보내기를 누르면 구글 앱스 스크립트를 거쳐 사장님 Gmail이 signhero@naver.com으로 견적 메일을 보냅니다.
+설정 방법은 `apps-script/README.md`에 있습니다. 설정 전에는 "온라인 접수 준비 중" 안내와 전화번호가 나옵니다.
 
 ## 후기 업데이트
 
