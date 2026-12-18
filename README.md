@@ -18,16 +18,29 @@ apps-script/        견적 메일 발송용 구글 앱스 스크립트와 설정
 
 ## 사진 넣는 방법
 
-사진 자리는 회색 칸으로 되어 있고, `index.html`에서 `class="ph"`로 검색하면 찾을 수 있습니다.
-사진 파일을 `assets/images/`에 넣고, 회색 칸 `<div class="ph" ...>시공 사진 1</div>`를 아래처럼 바꿉니다.
+코드는 고칠 필요 없습니다. `assets/images/` 폴더에 아래 이름의 **jpg** 파일을 올리면 해당 자리에 자동으로 들어갑니다.
+파일이 없는 자리는 회색 칸으로 남습니다.
 
-```html
-<img src="assets/images/channel-1.jpg" alt="○○동 채널 간판 시공" style="width:100%;height:100%;object-fit:cover">
-```
+| 자리 | 파일 이름 |
+| --- | --- |
+| 사장님 작업 사진 (슬라이드 4장) | `about-1.jpg` ~ `about-4.jpg` |
+| 최근에 단 간판 (3장) | `case-1.jpg` ~ `case-3.jpg` |
+| 채널 간판 시공 사례 | `channel-1.jpg` ~ `channel-3.jpg` |
+| 아크릴 간판 | `acrylic-1.jpg` ~ `acrylic-3.jpg` |
+| 플렉스 간판 | `flex-1.jpg` ~ `flex-3.jpg` |
+| 돌출 간판 | `blade-1.jpg` ~ `blade-3.jpg` |
+| 입간판 | `aframe-1.jpg` ~ `aframe-3.jpg` |
+| 유리 썬팅 | `film-1.jpg` ~ `film-3.jpg` |
+| 실내 사인물 | `indoor-1.jpg` ~ `indoor-3.jpg` |
 
-- 사장님 작업 사진 1칸
-- 최근에 단 간판 3칸
-- 견적 받기 옆 종류별 시공 사례 21칸 (7종류 × 3장)
+GitHub 저장소에서 `assets/images` 폴더로 들어가 **Add file → Upload files**로 올리면 됩니다.
+
+### 사진이 많아도 느려지지 않게
+
+- 사진은 화면에 보이기 직전에만 불러옵니다. 첫 화면에서는 사진을 하나도 받지 않고,
+  슬라이드도 지금 보이는 사진과 바로 다음 사진만 미리 받습니다.
+- 올리기 전에 사진 크기를 줄여 주세요. 휴대폰 원본(3~8MB)을 그대로 올리면 느려집니다.
+  **가로 1600px, 장당 300KB 안팎**이면 충분합니다. https://squoosh.app 에서 무료로 줄일 수 있습니다.
 
 ## 인터넷에 올리기 (무료)
 

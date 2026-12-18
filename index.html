@@ -26,6 +26,14 @@ a{color:#13233F}a:hover{color:#C62A35}
 @media (min-width:920px){.navlinks{display:flex}}
 @media (min-width:1140px){.phone{display:flex}}
 @media (min-width:960px){.stickyl{position:sticky;top:120px}}
+.fld{position:relative;display:block;margin-top:8px;border:1px solid #3A4A66;border-radius:8px;background:#13233F;transition:border-color .15s,box-shadow .15s;cursor:text}
+.fl{position:absolute;top:0;left:12px;transform:translateY(-50%);padding:0 6px;background:#13233F;font-size:13px;font-weight:600;line-height:1.3;color:#C9D0DA;transition:color .15s;white-space:nowrap}
+.fld:focus-within .fl{color:#FFFFFF}
+.fld:focus-within{border-color:#FFFFFF;box-shadow:0 0 0 1px #FFFFFF}
+.fld input,.fld textarea{display:block;font:inherit;font-size:17px;font-weight:400;color:#FFFFFF;background:transparent;border:0;padding:16px 16px 14px;outline:none;width:100%;box-sizing:border-box}
+.fld ::placeholder{color:#9AA6B8}
+.qgrid{display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}.gal{aspect-ratio:4 / 3}
+@media (min-width:960px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion: reduce){.logo-in{animation:none}.track{transition:none}}
@@ -36,6 +44,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 .dot{width:10px;height:10px;border-radius:5px;border:0;padding:0;cursor:pointer;background:#3A4A66;transition:width .2s}
 .dot[aria-current="true"]{width:28px;background:#FFFFFF}
 .nl{color:#4A5568}
+.adot{width:8px;height:8px;border-radius:4px;border:0;padding:0;cursor:pointer;background:#C3C9D0;transition:width .2s}
+.adot[aria-current="true"]{width:24px;background:#13233F}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .nl[aria-current="location"]{color:#13233F;font-weight:600;border-bottom-color:#C62A35}
 </style>
 </head>
@@ -98,7 +109,29 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 
 <section id="about" style="background:#F1F3F6;padding:96px 24px">
 <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div class="ph" style="flex:1 1 360px;max-width:460px;aspect-ratio:4 / 5;background:#DDE1E6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">사장님 작업 사진</div>
+<div style="flex:1 1 360px;max-width:460px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div role="region" aria-roledescription="carousel" aria-label="사장님 작업 사진" style="position:relative;width:100%;aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#DDE1E6">
+<div class="track" style="display:flex;height:100%;transform:translateX(0%)">
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/about-1.jpg" style="position:relative;width:100%;height:100%;background:#DDE1E6;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">사장님 작업 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/about-2.jpg" style="position:relative;width:100%;height:100%;background:#DDE1E6;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">사장님 작업 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/about-3.jpg" style="position:relative;width:100%;height:100%;background:#DDE1E6;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">사장님 작업 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/about-4.jpg" style="position:relative;width:100%;height:100%;background:#DDE1E6;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">사장님 작업 사진 4</div></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" class="adot" data-i="0" aria-label="1번째 작업 사진 보기" aria-current="true"></button>
+<button type="button" class="adot" data-i="1" aria-label="2번째 작업 사진 보기" aria-current="false"></button>
+<button type="button" class="adot" data-i="2" aria-label="3번째 작업 사진 보기" aria-current="false"></button>
+<button type="button" class="adot" data-i="3" aria-label="4번째 작업 사진 보기" aria-current="false"></button>
+<span style="margin-left:6px;font-size:14px;color:#4A5568" aria-live="polite"><span id="about-counter">1 / 4</span></span>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" id="about-prev" aria-label="이전 작업 사진" style="font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid #C3C9D0;background:#FFFFFF;color:#13233F;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button type="button" id="about-next" aria-label="다음 작업 사진" style="font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid #C3C9D0;background:#FFFFFF;color:#13233F;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+</div>
 <div style="flex:1 1 480px;min-width:0">
 <h2 style="margin:0 0 20px;font-weight:700;font-size:40px;line-height:1.25;letter-spacing:-1px">수많은 간판 업체 중<br>간판히어로를 선택할 이유</h2>
 <p style="margin:0 0 32px;max-width:32em;color:#4A5568">간판 업체들은 시공 후 1년 무상 A/S를 약속합니다. 그런데 현장에서는 "달아준 업체가 전화를 안 받는다", "A/S 해준다더니 연락이 없다"는 사장님들의 이야기를 자주 듣습니다. 그래서 저는 두 가지를 철칙으로 지킵니다.</p>
@@ -331,31 +364,33 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <a href="https://instagram.com/sign_hero_" style="font-weight:700;font-size:16px">인스타그램에서 더 보기</a>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
-<div class="ph" style="aspect-ratio:4 / 3;background:#F1F3F6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">시공 사진 1</div>
-<div class="ph" style="aspect-ratio:4 / 3;background:#F1F3F6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">시공 사진 2</div>
-<div class="ph" style="aspect-ratio:4 / 3;background:#F1F3F6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">시공 사진 3</div>
+<div class="ph" data-src="assets/images/case-1.jpg" style="position:relative;aspect-ratio:4 / 3;background:#F1F3F6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">시공 사진 1</div>
+<div class="ph" data-src="assets/images/case-2.jpg" style="position:relative;aspect-ratio:4 / 3;background:#F1F3F6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">시공 사진 2</div>
+<div class="ph" data-src="assets/images/case-3.jpg" style="position:relative;aspect-ratio:4 / 3;background:#F1F3F6;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">시공 사진 3</div>
 </div>
 </div>
 </section>
 
 <section id="quote" style="background:#13233F;color:#FFFFFF;padding:96px 24px">
-<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
-<div style="flex:1 1 420px;min-width:0">
+<div style="max-width:1200px;margin:0 auto">
+
+<div class="qgrid">
+<div style="min-width:0">
 <h2 style="margin:0 0 12px;font-weight:700;font-size:40px;letter-spacing:-1px">견적 받기</h2>
-<p style="margin:0 0 32px;max-width:30em;color:#C9D0DA">성함과 연락처를 남겨주시면 대표가 직접 연락드립니다. 오른쪽에서 간판 종류별 시공 사례도 볼 수 있습니다.</p>
+<p style="margin:0 0 32px;max-width:30em;color:#C9D0DA">성함과 연락처를 남겨주시면 대표가 직접 연락드립니다.</p>
 <div id="quote-form-wrap">
 <form id="quote-form" style="display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;gap:14px;flex-wrap:wrap">
-<label style="flex:1 1 180px;display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px"><span>성함 <span style="font-size:13px;font-weight:400;color:#C9D0DA">(필수)</span></span>
-<input name="name" required autocomplete="name" placeholder="예: 홍길동" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
-<label style="flex:1 1 180px;display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">가게 이름
-<input name="shop" autocomplete="organization" placeholder="예: 행복분식" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
+<label class="fld" style="flex:1 1 180px"><span class="fl">성함 <span style="font-weight:400">(필수)</span></span>
+<input name="name" required autocomplete="name" placeholder="예: 홍길동"></label>
+<label class="fld" style="flex:1 1 180px"><span class="fl">가게 이름</span>
+<input name="shop" autocomplete="organization" placeholder="예: 행복분식"></label>
 </div>
-<label style="display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px"><span>연락처 <span style="font-size:13px;font-weight:400;color:#C9D0DA">(필수)</span></span>
-<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF"></label>
-<label style="display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px">상담 내용
-<textarea name="message" rows="7" placeholder="예)&#10;지역: 서울 은평구 응암동&#10;간판 종류: 채널 간판 (돌출 간판도 고민 중)&#10;설치 위치: 1층 정면, 가로 약 5m&#10;원하는 시기: 1월 중순 오픈 예정&#10;기타: 기존 간판 철거도 필요해요" style="font:inherit;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid #3A4A66;background:#1C2F52;color:#FFFFFF;line-height:1.6;resize:vertical"></textarea>
-<span style="font-size:13px;font-weight:400;color:#C9D0DA">지역, 간판 종류, 설치 위치, 원하는 시기처럼 아는 만큼만 적어주세요. 가게 사진은 카카오톡으로 보내주시면 더 정확합니다.</span></label>
+<label class="fld"><span class="fl">연락처 <span style="font-weight:400">(필수)</span></span>
+<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678"></label>
+<label class="fld"><span class="fl">상담 내용</span>
+<textarea name="message" rows="7" placeholder="예)&#10;지역: 서울 은평구 응암동&#10;간판 종류: 채널 간판 (돌출 간판도 고민 중)&#10;설치 위치: 1층 정면, 가로 약 5m&#10;원하는 시기: 1월 중순 오픈 예정&#10;기타: 기존 간판 철거도 필요해요" style="line-height:1.6;resize:vertical"></textarea></label>
+<p style="margin:-12px 0 0;font-size:13px;color:#C9D0DA">지역, 간판 종류, 설치 위치, 원하는 시기처럼 아는 만큼만 적어주세요. 가게 사진은 카카오톡으로 보내주시면 더 정확합니다.</p>
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <p id="quote-error" hidden role="alert" style="margin:0;color:#FFB4B9;font-size:15px"></p>
 <button type="submit" id="quote-submit" style="font:inherit;font-weight:700;font-size:17px;padding:16px;border-radius:6px;border:0;background:#C62A35;color:#FFFFFF;cursor:pointer;min-height:52px">견적 요청 보내기</button>
@@ -370,9 +405,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 </div>
 </div>
 </div>
-<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-<p style="margin:0;font-weight:700;font-size:22px"><span id="kind-label">플렉스 간판</span> 시공 사례</p>
+<h2 style="margin:0;font-weight:700;font-size:40px;letter-spacing:-1px">시공 사례</h2>
 <p style="margin:0;font-size:15px;color:#C9D0DA" aria-live="polite"><span id="slide-counter">1 / 3</span></p>
 </div>
 <div role="group" aria-label="간판 종류" style="display:flex;flex-wrap:wrap;gap:8px">
@@ -384,54 +419,54 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <button type="button" class="pill" data-kind="film" aria-pressed="false">유리 썬팅</button>
 <button type="button" class="pill" data-kind="indoor" aria-pressed="false">실내 사인물</button>
 </div>
-<div role="region" aria-roledescription="carousel" aria-label="종류별 시공 사진" style="position:relative;width:100%;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden;background:#E6E9ED">
+<div role="region" aria-roledescription="carousel" aria-label="종류별 시공 사진" class="gal" style="position:relative;width:100%;border-radius:16px;overflow:hidden;background:#E6E9ED">
 <div class="kind-slides" data-kind="channel" style="height:100%" hidden>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">채널 간판 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">채널 간판 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">채널 간판 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/channel-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">채널 간판 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/channel-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">채널 간판 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/channel-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">채널 간판 시공 사진 3</div></div>
 </div>
 </div>
 <div class="kind-slides" data-kind="acrylic" style="height:100%" hidden>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">아크릴 간판 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">아크릴 간판 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">아크릴 간판 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/acrylic-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">아크릴 간판 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/acrylic-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">아크릴 간판 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/acrylic-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">아크릴 간판 시공 사진 3</div></div>
 </div>
 </div>
 <div class="kind-slides" data-kind="flex" style="height:100%">
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">플렉스 간판 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">플렉스 간판 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">플렉스 간판 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/flex-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">플렉스 간판 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/flex-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">플렉스 간판 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/flex-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">플렉스 간판 시공 사진 3</div></div>
 </div>
 </div>
 <div class="kind-slides" data-kind="blade" style="height:100%" hidden>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">돌출 간판 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">돌출 간판 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">돌출 간판 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/blade-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">돌출 간판 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/blade-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">돌출 간판 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/blade-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">돌출 간판 시공 사진 3</div></div>
 </div>
 </div>
 <div class="kind-slides" data-kind="aframe" style="height:100%" hidden>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">입간판 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">입간판 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">입간판 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/aframe-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">입간판 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/aframe-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">입간판 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/aframe-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">입간판 시공 사진 3</div></div>
 </div>
 </div>
 <div class="kind-slides" data-kind="film" style="height:100%" hidden>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">유리 썬팅 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">유리 썬팅 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">유리 썬팅 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/film-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">유리 썬팅 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/film-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">유리 썬팅 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/film-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">유리 썬팅 시공 사진 3</div></div>
 </div>
 </div>
 <div class="kind-slides" data-kind="indoor" style="height:100%" hidden>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">실내 사인물 시공 사진 1</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">실내 사인물 시공 사진 2</div></div>
-<div style="flex:0 0 100%;height:100%"><div class="ph" style="width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">실내 사인물 시공 사진 3</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/indoor-1.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">실내 사인물 시공 사진 1</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/indoor-2.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">실내 사인물 시공 사진 2</div></div>
+<div style="flex:0 0 100%;height:100%"><div class="ph" data-src="assets/images/indoor-3.jpg" style="position:relative;width:100%;height:100%;aspect-ratio:4 / 3;background:#E6E9ED;display:flex;align-items:center;justify-content:center;color:#4A5568;font-weight:500">실내 사인물 시공 사진 3</div></div>
 </div>
 </div>
 </div>
@@ -447,6 +482,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 </div>
 </div>
 <p style="margin:0;font-size:15px;color:#C9D0DA">간판 종류를 고르면 그 종류로 작업한 간판을 넘겨 볼 수 있습니다.</p>
+</div>
 </div>
 </div>
 </section>
@@ -525,7 +561,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
       var t = $('.track', el);
       if (t) t.style.transform = 'translateX(-' + (on ? state.slide * 100 : 0) + '%)';
     });
-    $('#kind-label').textContent = KINDS[state.kind];
+    if ($('#kind-label')) $('#kind-label').textContent = KINDS[state.kind];
     $('#slide-counter').textContent = (state.slide + 1) + ' / ' + n;
     $$('.dot').forEach(function (d, i) {
       d.hidden = i >= n;
@@ -572,6 +608,37 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
       .then(function () { btn.disabled = false; btn.textContent = '견적 요청 보내기'; });
   });
   $('#quote-reset').addEventListener('click', function () { $('#quote-form-wrap').hidden = false; $('#quote-done').hidden = true; });
+
+  // 사장님 작업 사진 슬라이드
+  var about = 0, aboutN = $$('#about .track > div').length || 1;
+  function aboutGo(i) {
+    about = (i + aboutN) % aboutN;
+    var t = $('#about .track'); if (t) t.style.transform = 'translateX(-' + about * 100 + '%)';
+    $('#about-counter').textContent = (about + 1) + ' / ' + aboutN;
+    $$('.adot').forEach(function (d, j) { d.setAttribute('aria-current', j === about ? 'true' : 'false'); });
+  }
+  $('#about-prev').addEventListener('click', function () { aboutGo(about - 1); });
+  $('#about-next').addEventListener('click', function () { aboutGo(about + 1); });
+  $$('.adot').forEach(function (d) { d.addEventListener('click', function () { aboutGo(+d.getAttribute('data-i')); }); });
+
+  // 사진: assets/images/ 에 정해진 이름(예: about-1.jpg)으로 올리면 자동으로 들어갑니다.
+  // 화면에 보이기 직전에만 불러오므로 사진이 많아도 첫 화면이 느려지지 않습니다.
+  function loadPhoto(ph) {
+    if (ph.getAttribute('data-loaded')) return;
+    ph.setAttribute('data-loaded', '1');
+    var img = new Image();
+    img.decoding = 'async';
+    img.alt = ph.textContent.trim();
+    img.onload = function () { ph.textContent = ''; ph.appendChild(img); };
+    img.src = ph.getAttribute('data-src');
+  }
+  var phs = $$('.ph[data-src]');
+  if ('IntersectionObserver' in window) {
+    var pio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { loadPhoto(e.target); pio.unobserve(e.target); } });
+    }, { rootMargin: '400px 400px' });
+    phs.forEach(function (ph) { pio.observe(ph); });
+  } else { phs.forEach(loadPhoto); }
 
   // 메뉴: 지금 보고 있는 섹션 표시
   if ('IntersectionObserver' in window) {
