@@ -147,6 +147,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <div style="flex:0 0 100%;height:100%"><img src="assets/images/about-1.jpg" loading="lazy" decoding="async" alt="카페 벽면에 대형 그래픽을 시공하는 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
 <div style="flex:0 0 100%;height:100%"><img src="assets/images/about-2.jpg" loading="lazy" decoding="async" alt="유리 파티션에 시트지를 붙이기 전 치수를 재는 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:45% center;display:block"></div>
 <div style="flex:0 0 100%;height:100%"><img src="assets/images/about-3.jpg" loading="lazy" decoding="async" alt="KBS 생생정보 청춘시대에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+<div style="flex:0 0 100%;height:100%"><img src="assets/images/about-5.jpg" loading="lazy" decoding="async" alt="MBN 생생정보마당에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
 <div style="flex:0 0 100%;height:100%"><img src="assets/images/about-4.jpg" loading="lazy" decoding="async" alt="유튜브 간판기술자 인터뷰에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
 </div>
 </div>
@@ -636,11 +637,13 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
   $('#quote-reset').addEventListener('click', function () { $('#quote-form-wrap').hidden = false; $('#quote-done').hidden = true; });
 
   // 사장님 작업 사진 슬라이드
-  var about = 0, aboutN = $$('#about .track > div').length || 1;
+  var about = 0, aboutN = $$('#about .track > div').length || 1, aboutLast = Date.now();
+  if ($('#about-total')) $('#about-total').textContent = aboutN;
   function aboutGo(i) {
     about = (i + aboutN) % aboutN;
     var t = $('#about .track'); if (t) t.style.transform = 'translateX(-' + about * 100 + '%)';
     $('#about-no').textContent = about + 1;
+    aboutLast = Date.now();
   }
   $('#about-prev').addEventListener('click', function () { aboutGo(about - 1); });
   $('#about-next').addEventListener('click', function () { aboutGo(about + 1); });
@@ -679,6 +682,27 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
     function () { aboutGo(about - 1); }, function () { aboutGo(about + 1); });
   draggable($('#quote [aria-roledescription="carousel"]'), function () { return $('.kind-slides:not([hidden]) .track'); }, function () { return state.slide; },
     function () { go(state.slide - 1); }, function () { go(state.slide + 1); });
+
+  // 3초마다 자동으로 넘기기. 마우스를 올리거나, 끄는 중이거나, 화면 밖이거나, 움직임 줄이기 설정이면 멈춥니다.
+  (function () {
+    var box = $('#about [aria-roledescription="carousel"]'), held = false, inView = false;
+    var reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    box.addEventListener('mouseenter', function () { held = true; });
+    box.addEventListener('mouseleave', function () { held = false; aboutLast = Date.now(); });
+    box.addEventListener('focusin', function () { held = true; });
+    box.addEventListener('focusout', function () { held = false; });
+    box.addEventListener('pointerdown', function () { held = true; });
+    box.addEventListener('pointerup', function () { if (!box.matches(':hover')) held = false; aboutLast = Date.now(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !inView) aboutLast = Date.now(); inView = v; }, { threshold: 0.4 }).observe(box);
+    } else { inView = true; }
+    setInterval(function () {
+      if (held || !inView || document.hidden || reduce.matches) return;
+      if (Date.now() - aboutLast < 3000) return;
+      aboutGo(about + 1);
+      var pl = $('.spill', box); if (pl && pl.classList.contains('fade')) refade(pl);
+    }, 250);
+  })();
 
   // 사진: assets/images/ 에 정해진 이름(예: about-1.jpg)으로 올리면 자동으로 들어갑니다.
   // 화면에 보이기 직전에만 불러오므로 사진이 많아도 첫 화면이 느려지지 않습니다.
