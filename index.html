@@ -609,7 +609,8 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 
   // 견적 요청: 구글 앱스 스크립트로 보내면 사장님 Gmail이 signhero@naver.com으로 메일을 보냅니다.
   // 앱스 스크립트를 웹 앱으로 배포한 뒤 나온 주소를 아래 따옴표 안에 넣으세요. (apps-script/README.md 참고)
-  var SCRIPT_URL = '';
+  // 지금 주소는 테스트용입니다. 정식 배포 주소가 생기면 이 줄만 바꾸면 됩니다.
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7h1Ogu-yQIOm8DQiuoRXDX1EDHN8nnekJjQqdJhIqjXujcJWlfg80K7hAz5vvzapBQQ/exec';
 
   var form = $('#quote-form'), err = $('#quote-error'), btn = $('#quote-submit');
   function showError(t) { err.textContent = t; err.hidden = false; }
