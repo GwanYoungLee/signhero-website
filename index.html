@@ -12,6 +12,8 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://signhero.co.kr/">
 <meta name="naver-site-verification" content="92b7719eb07cff09bcd914a235639e6a68eee636">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJB4HYRDQR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJB4HYRDQR');</script>
 <meta name="google-site-verification" content="mZ5IyQ5RM0ry7IuOvPlmMzkcKR9h2STs3NPbPWPmYjk">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -590,6 +592,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 <script>
 (function () {
+  function track(name) { try { if (window.gtag) gtag('event', name); } catch (e) {} }
   var KINDS = { channel: '채널 간판', acrylic: '아크릴 간판', flex: '플렉스 간판', blade: '돌출 간판', aframe: '입간판', film: '유리 썬팅', indoor: '실내 사인물' };
   var state = { kind: 'channel', slide: 0, region: '서울' };
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -706,6 +709,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
         $('#sent-line').textContent = name + '님, 견적 요청을 잘 받았습니다.';
+        track('quote_submit');
         form.reset(); $('#quote-form-wrap').hidden = true; $('#quote-done').hidden = false;
       })
       .catch(function () { showError('전송에 실패했습니다. 010-3886-0990으로 전화나 문자 주세요.'); })
@@ -862,6 +866,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     var form = $('#quote form') || $('#quote'); if (form) bio.observe(form);
     var ft = $('footer'); if (ft) bio.observe(ft);
   }
+  // 방문자 통계: 견적 보내기, 전화, 카카오톡 버튼을 누른 횟수를 따로 셉니다.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('tel:') === 0) track('call_click');
+    else if (h.indexOf('open.kakao.com') > -1) track('kakao_click');
+  });
   showKind('channel');
 })();
 
