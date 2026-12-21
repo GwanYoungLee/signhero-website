@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>간판히어로 | 서울·경기 간판 제작 설치</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#13233F}a:hover{color:#C62A35}
+*:focus-visible{outline:3px solid #C62A35;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.logo-in{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.track{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.spill{animation:pillfade .9s ease 1.8s forwards;transition:background .25s,box-shadow .25s}
+.spill:hover,.spill:focus-within{background:rgba(255,255,255,.9) !important;box-shadow:0 2px 10px rgba(19,35,63,.16) !important}
+@keyframes pillfade{to{background:rgba(255,255,255,0);box-shadow:0 2px 10px rgba(19,35,63,0);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.spill .sbtn,.spill span{text-shadow:0 0 6px rgba(255,255,255,.9)}
+@media (prefers-reduced-motion: reduce){.spill{animation:none}}
+.drag{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.drag:active{cursor:grabbing}
+.sbtn{font:inherit;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#13233F;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}.sbtn:hover{background:#EEF0F3}
+.cta{transition:background .15s;white-space:nowrap}
+@media (max-width:480px){.brand-sub{display:none}.cta{padding:10px 16px !important}}.cta:hover{background:#0B1830;color:#FFFFFF}
+.nl{display:flex;align-items:center;padding:0 14px;font-size:15px;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.nl:hover{color:#13233F !important;border-bottom-color:#C3C9D0}.brand:hover,.phone:hover{color:#13233F}
+.navlinks,.phone{display:none}
+@media (min-width:920px){.navlinks{display:flex}}
+@media (min-width:1140px){.phone{display:flex}}
+@media (min-width:960px){.stickyl{position:sticky;top:120px}}
+.fld{position:relative;display:block;margin-top:8px;border:1px solid #3A4A66;border-radius:8px;background:#13233F;transition:border-color .15s,box-shadow .15s;cursor:text}
+.fl{position:absolute;top:0;left:12px;transform:translateY(-50%);padding:0 6px;background:#13233F;font-size:13px;font-weight:600;line-height:1.3;color:#C9D0DA;transition:color .15s;white-space:nowrap}
+.fld:focus-within .fl{color:#FFFFFF}
+.fld:focus-within{border-color:#FFFFFF;box-shadow:0 0 0 1px #FFFFFF}
+.fld input,.fld textarea{display:block;font:inherit;font-size:17px;font-weight:400;color:#FFFFFF;background:transparent;border:0;padding:16px 16px 14px;outline:none;width:100%;box-sizing:border-box}
+.fld ::placeholder{color:#9AA6B8}
+.qgrid{display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}.gal{aspect-ratio:4 / 3}
+@media (min-width:960px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion: reduce){.logo-in{animation:none}}
+.fgrid{display:grid;gap:40px 32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbrand{grid-column:1 / -1}}
+@media (min-width:960px){.fgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px}.fbrand{grid-column:auto}}
+.fch{position:relative;display:flex;align-items:center;gap:14px;padding:16px 14px 12px;border:1px solid #2F4262;border-radius:12px;background:rgba(255,255,255,.03);color:#FFFFFF;text-decoration:none;transition:background .15s,border-color .15s}.fch:hover{background:rgba(255,255,255,.08);border-color:#5A6B88;color:#FFFFFF !important}
+.fchl{position:absolute;top:0;left:12px;transform:translateY(-50%);padding:0 6px;background:#13233F;font-size:12px;font-weight:600;line-height:1.3;color:#C9D0DA;white-space:nowrap;transition:color .15s}.fch:hover .fchl{color:#FFFFFF}
+.fcl{display:flex;flex-direction:column;gap:18px;margin:0;padding:8px 0 0;list-style:none}
+.fcta2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:#C62A35;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s}.fcta2:hover{background:#A8222C;color:#FFFFFF !important}
+.fci{width:40px;height:40px;border-radius:10px;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fct{display:flex;flex-direction:column;line-height:1.35;min-width:0}.fct b{font-size:15px;font-weight:600}.fct span{font-size:13px;color:#A9B4C4}
+.fcar{margin-left:auto;flex-shrink:0;color:#8FA0B8;transition:transform .15s,color .15s}.fch:hover .fcar{transform:translateX(3px);color:#FFFFFF}
+@media (prefers-reduced-motion: reduce){.fcar{transition:none}}
+.fic{width:48px;height:48px;border-radius:50%;border:1px solid #3A4A66;display:flex;align-items:center;justify-content:center;color:#DCE1E8;text-decoration:none;transition:background .15s,color .15s,border-color .15s}.fic:hover{background:#FFFFFF;border-color:#FFFFFF;color:#13233F !important}
+.fcta{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:6px;background:#C62A35;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s}.fcta:hover{background:#A8222C;color:#FFFFFF !important}
+.fh{margin:0 0 16px;font-size:13px;font-weight:600;color:#8FA0B8;letter-spacing:.2px}
+.fl2{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;font-size:15px}
+.fa{color:#DCE1E8;text-decoration:none;transition:color .15s}.fa:hover{color:#FFFFFF !important;text-decoration:underline;text-underline-offset:4px}
+.ftel{display:inline-block;margin-top:14px;font-size:26px;font-weight:700;letter-spacing:-0.5px;color:#FFFFFF;text-decoration:none}.ftel:hover{color:#FFFFFF !important;text-decoration:underline;text-underline-offset:6px}
+.mbar{display:none}
+@media (max-width:767px){
+section:not(.hero):not([aria-labelledby="when"]){padding-top:64px !important;padding-bottom:64px !important}
+section[aria-labelledby="when"]{padding-bottom:64px !important}
+section h2{font-size:30px !important;letter-spacing:-.6px !important;line-height:1.3 !important;text-wrap:balance}
+.hero{padding:40px 20px 48px !important}
+.hero h1{font-size:38px !important;letter-spacing:-1.2px !important;margin-bottom:18px !important}
+.hero h1+p{font-size:17px !important;margin-bottom:28px !important}
+.hero>div:first-child{gap:28px !important}
+.hcta{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;width:100%}
+.hcta a{text-align:center;white-space:nowrap;padding:14px 6px !important;font-size:clamp(14px,4vw,16px) !important;min-height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.hcta a:first-child{grid-column:1 / -1}
+.hlogo{order:-1;justify-content:flex-start !important}
+.hlogo img{max-width:168px !important}
+.hstats{margin-top:40px !important;grid-template-columns:1fr !important}
+.hstats>div{padding:18px 0 !important;border-left:0 !important;border-bottom:1px solid #DDE1E6}
+.hstats>div:last-child{border-bottom:0}
+.when{gap:12px !important}.when>div{padding:22px 22px !important}
+.when>div p:first-child{font-size:19px !important}
+.rv,.recent{columns:auto !important;display:flex !important;gap:12px !important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 8px;scroll-padding:0 24px;scrollbar-width:none;align-items:flex-start;overscroll-behavior-x:contain}
+.rv::-webkit-scrollbar,.recent::-webkit-scrollbar,.kinds::-webkit-scrollbar{display:none}
+.rv>figure{flex:0 0 84%;margin:0 !important;scroll-snap-align:start;padding:24px !important;box-sizing:border-box}
+.rv blockquote{font-size:16px !important;line-height:1.7 !important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.rv figure.open blockquote{-webkit-line-clamp:unset;display:block}
+.rvmore{font:inherit;font-size:14px;font-weight:700;color:#13233F;background:none;border:0;padding:6px 0;margin-top:-10px;align-self:flex-start;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.recent>img{flex:0 0 82%;width:82% !important;scroll-snap-align:start}
+.kinds{flex-wrap:nowrap !important;overflow-x:auto;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+.kinds>*{flex:0 0 auto}
+.gu{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:6px !important;font-size:14px !important}
+.gu li{padding:8px 2px !important}
+#process ol>li{row-gap:0}
+header .cta{display:none}
+.mbar{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid #E3E6EA;box-shadow:0 -4px 16px rgba(19,35,63,.08);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.mbar.away{transform:translateY(110%)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+.mb2{background:#F1F3F6;color:#13233F}.mb1{background:#C62A35;color:#FFFFFF}
+.mbar a:active{transform:scale(.97)}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (max-width:767px) and (prefers-reduced-motion: reduce){.mbar{transition:none}}
+</style>
+</helmet>
+<div style="font-family:'IBM Plex Sans KR',sans-serif;color:#13233F;background:#FFFFFF;font-size:17px;line-height:1.7;word-break:keep-all">
+
+<header style="position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:1px solid #E3E6EA">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+<a href="#top" class="brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#13233F">
+<img src="/_blob/3b7006442f8377b767de4782c975ae10" alt="" style="height:40px;width:auto;display:block">
+<span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:700;font-size:19px;letter-spacing:-0.4px">간판히어로</span><span class="brand-sub" style="font-size:12px;color:#6B7483">국가공인 옥외광고사 박현우</span></span>
+</a>
+<nav aria-label="주요 메뉴" class="navlinks" style="height:100%;align-items:stretch;gap:4px;margin-left:auto">
+<sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+<a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="{{ n.style }}">{{ n.label }}</a>
+</sc-for>
+</nav>
+<div style="display:flex;align-items:center;gap:20px">
+<a href="tel:01038860990" class="phone" style="text-decoration:none;color:#13233F;flex-direction:column;line-height:1.2;text-align:right"><span style="font-size:12px;color:#6B7483">전화 상담</span><span style="font-size:16px;font-weight:700;letter-spacing:-0.2px">010-3886-0990</span></a>
+<a class="cta" href="#quote" style="text-decoration:none;background:#13233F;color:#FFFFFF;padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px">무료 견적 받기</a>
+</div>
+</div>
+</header>
+
+<section id="top" class="hero" style="padding:80px 24px 64px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<p style="margin:0 0 20px;font-weight:700;color:#C62A35;font-size:16px">간판 경력 12년차, 국가공인 옥외광고사</p>
+<h1 style="margin:0 0 24px;font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.15;letter-spacing:-2px">제대로,<br>제 값 하는 간판을<br>만들어 답니다.</h1>
+<p style="margin:0 0 36px;max-width:30em;font-size:19px;color:#4A5568">실측부터 디자인, 자재 발주, 운반, 시공, 사후 수정까지 대표가 모두 직접 책임집니다. 서울 전 지역은 물론 경기도까지 찾아갑니다.</p>
+<div class="hcta" style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#quote" style="background:#C62A35;color:#FFFFFF;font-weight:700;font-size:17px;text-decoration:none;padding:16px 28px;border-radius:6px">무료 견적 받기</a>
+<a href="tel:01038860990" style="background:#FFFFFF;color:#13233F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 27px;border-radius:6px;border:1px solid #13233F">전화 010-3886-0990</a>
+<a href="https://open.kakao.com/o/sA6rMTMe" style="background:#FFFFFF;color:#13233F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 27px;border-radius:6px;border:1px solid #13233F">카카오톡 문의</a>
+</div>
+</div>
+<div class="hlogo" style="flex:0 1 460px;min-width:0;display:flex;justify-content:center">
+<img class="logo-in" src="/_blob/3b7006442f8377b767de4782c975ae10" alt="간판히어로 로고" style="width:100%;max-width:460px;height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(19,35,63,.18))">
+</div>
+</div>
+<div class="hstats" style="max-width:1200px;margin:64px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid #DDE1E6">
+<div style="padding:24px 24px 0 0"><p style="margin:0 0 4px;font-weight:700;font-size:20px">1년 이내 A/S 0건</p><p style="margin:0;color:#4A5568;font-size:16px">지금까지 시공한 간판 중 1년 안에 A/S가 생긴 곳이 한 곳도 없습니다.</p></div>
+<div style="padding:24px 24px 0 24px;border-left:1px solid #DDE1E6"><p style="margin:0 0 4px;font-weight:700;font-size:20px">KBS·MBN 방송 출연</p><p style="margin:0;color:#4A5568;font-size:16px">KBS 생생정보, MBN 생생정보마당에 젊은 간판 사장님으로 소개됐습니다.</p></div>
+<div style="padding:24px 0 0 24px;border-left:1px solid #DDE1E6"><p style="margin:0 0 4px;font-weight:700;font-size:20px">처음부터 끝까지 한 사람</p><p style="margin:0;color:#4A5568;font-size:16px">서른 살 청년 대표가 제작과 시공을 모두 직접 합니다.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="when" style="padding:0 24px 96px">
+<div style="max-width:1200px;margin:0 auto">
+<h2 id="when" style="margin:0 0 32px;font-weight:700;font-size:40px;letter-spacing:-1px">간판히어로가 필요한 순간</h2>
+<div class="when" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<div style="background:#F1F3F6;border-radius:16px;padding:32px"><p style="margin:0 0 8px;font-weight:700;font-size:22px">새 가게를 열 때</p><p style="margin:0;color:#4A5568">오픈하는 가게에 예쁘고 튼튼한 간판을 달고 싶으실 때.</p></div>
+<div style="background:#F1F3F6;border-radius:16px;padding:32px"><p style="margin:0 0 8px;font-weight:700;font-size:22px">간판이 낡았을 때</p><p style="margin:0;color:#4A5568">가게의 얼굴인 간판이 너무 낡아 교체하고 싶으실 때.</p></div>
+<div style="background:#F1F3F6;border-radius:16px;padding:32px"><p style="margin:0 0 8px;font-weight:700;font-size:22px">썬팅과 실내 사인물</p><p style="margin:0;color:#4A5568">유리창 썬팅이나 매장 안 사인물 작업이 필요하실 때.</p></div>
+</div>
+</div>
+</section>
+
+<section id="about" style="background:#F1F3F6;padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 440px;max-width:560px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div role="region" aria-roledescription="carousel" aria-label="사장님 작업 사진" class="drag" onPointerDown="{{ aboutDown }}" onPointerUp="{{ aboutUp }}" onMouseEnter="{{ aboutHold }}" onMouseLeave="{{ aboutRelease }}" onFocus="{{ aboutHold }}" onBlur="{{ aboutRelease }}" style="position:relative;width:100%;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden;background:#DDE1E6">
+<div class="spill" style="position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:0;padding:2px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(19,35,63,.16);color:#13233F">
+<button type="button" class="sbtn" onClick="{{ aboutPrev }}" aria-label="이전 작업 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span aria-live="polite" style="min-width:30px;text-align:center;font-size:12px;line-height:1;font-variant-numeric:tabular-nums"><span style="font-weight:700">{{ aboutNo }}</span><span style="color:#8A94A3"> / {{ aboutTotal }}</span></span>
+<button type="button" class="sbtn" onClick="{{ aboutNext }}" aria-label="다음 작업 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+<div class="track" style="display:flex;height:100%;transform:{{ aboutX }}">
+<div style="flex:0 0 100%;height:100%"><img loading="lazy" decoding="async" src="/_blob/466bae045778d13659b2ee70099d8b7d" alt="카페 벽면에 대형 그래픽을 시공하는 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+<div style="flex:0 0 100%;height:100%"><img loading="lazy" decoding="async" src="/_blob/8cce5d78b3b0c940e6f50e8d53062e2c" alt="유리 파티션에 시트지를 붙이기 전 치수를 재는 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:45% center;display:block"></div>
+<div style="flex:0 0 100%;height:100%"><img loading="lazy" decoding="async" src="/_blob/c83fa64c12247a2983c87b1d3175c534" alt="KBS 생생정보 청춘시대에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+<div style="flex:0 0 100%;height:100%"><img loading="lazy" decoding="async" src="/_blob/a66d5676bd51f23632d821583cecfd7b" alt="MBN 생생정보마당에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+<div style="flex:0 0 100%;height:100%"><img loading="lazy" decoding="async" src="/_blob/e28a4bbd1c72c8c5f9ec7cb8f9dcfe78" alt="유튜브 간판기술자 인터뷰에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+</div>
+</div>
+</div>
+<div style="flex:1 1 480px;min-width:0">
+<h2 style="margin:0 0 20px;font-weight:700;font-size:40px;line-height:1.25;letter-spacing:-1px">수많은 간판 업체 중<br>간판히어로를 선택할 이유</h2>
+<p style="margin:0 0 32px;max-width:32em;color:#4A5568">간판 업체들은 시공 후 1년 무상 A/S를 약속합니다. 그런데 현장에서는 "달아준 업체가 전화를 안 받는다", "A/S 해준다더니 연락이 없다"는 사장님들의 이야기를 자주 듣습니다. 그래서 저는 두 가지를 철칙으로 지킵니다.</p>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:24px;max-width:34em">
+<li style="border-top:2px solid #13233F;padding-top:16px"><p style="margin:0 0 6px;font-weight:700;font-size:20px"><span style="color:#C62A35">1.</span> 스스로 온전히 만족하지 않으면 마무리하지 않습니다.</p><p style="margin:0;color:#4A5568;font-size:16px">약간의 오차, LED 모듈 하나만으로도 간판의 완성도는 크게 떨어집니다. 실측부터 디자인, 발주, 운반, 시공, 사후 수정까지 모두 제가 책임지기에 지킬 수 있는 원칙입니다.</p></li>
+<li style="border-top:2px solid #13233F;padding-top:16px"><p style="margin:0 0 6px;font-weight:700;font-size:20px"><span style="color:#C62A35">2.</span> 제가 작업한 곳의 A/S는 가장 빠르고 친절하게.</p><p style="margin:0;color:#4A5568;font-size:16px">일을 맡겨달라고 할 때와 돈을 받은 뒤의 마음이 달라서는 안 된다고 생각합니다. 한 번 제 고객님은 끝까지 책임집니다.</p></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section aria-label="A/S 기록" style="padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto">
+<p style="margin:0 0 28px;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.25;letter-spacing:-1.5px;max-width:18em">여태 시공하면서 1년 이내 A/S 발생 건이 한 건도 없었습니다.</p>
+<p style="margin:0;max-width:40em;color:#4A5568;font-size:18px">자재는 최대한 좋은 제품으로, 거래처는 믿고 맡길 수 있는 곳으로 직접 뛰어다니며 찾습니다. 시공도 오차가 생기지 않도록 확인하고 또 확인합니다. 혹시 A/S가 생기더라도 처음 작업했던 그 마음으로 가장 빨리 찾아가겠습니다.</p>
+</div>
+</section>
+
+<section aria-label="가격에 대한 원칙" style="background:#13233F;color:#FFFFFF;padding:80px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<p style="flex:1 1 360px;margin:0;font-weight:700;font-size:36px;line-height:1.3;letter-spacing:-1px">"무조건 싸게 해주세요"는<br>받지 않습니다.</p>
+<div style="flex:1 1 480px;min-width:0">
+<p style="margin:0 0 16px;color:#C9D0DA">단가를 낮추려고 싼 자재를 쓰거나, 처음엔 싸게 부르고 나중에 추가 요금을 요구하는 일은 하지 않습니다. 싸고 좋은 건 세상에 없으니까요.</p>
+<p style="margin:0;font-weight:700;font-size:20px">제대로, 제 값 하는 간판을 제작하고 시공해드리겠습니다.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="proof" style="padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 360px;min-width:0">
+<h2 id="proof" style="margin:0 0 16px;font-weight:700;font-size:40px;letter-spacing:-1px">말이 아닌 실력으로</h2>
+<p style="margin:0 0 24px;max-width:28em;color:#4A5568">간판 일만 해온 12년, 방송과 유튜브에서도 작업하는 모습을 소개했습니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-weight:700;font-size:16px">
+<a href="https://www.youtube.com/channel/UCaWlb8SKNYlGlhd9FUQsAcQ">유튜브 @간판히어로</a>
+<a href="https://instagram.com/sign_hero_">인스타그램 @sign_hero_</a>
+</div>
+</div>
+<ul style="flex:1 1 560px;min-width:0;list-style:none;margin:0;padding:0">
+<li style="border-top:1px solid #DDE1E6;padding:18px 0;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between"><span style="font-weight:700">KBS 생생정보 1824회 '청춘시대'</span><span style="color:#4A5568">방송 출연</span></li>
+<li style="border-top:1px solid #DDE1E6;padding:18px 0;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between"><span style="font-weight:700">MBN 생생정보마당 1291회</span><span style="color:#4A5568">방송 출연</span></li>
+<li style="border-top:1px solid #DDE1E6;padding:18px 0;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between"><span style="font-weight:700">유튜버 열현남아, 간판기술자 인터뷰</span><span style="color:#4A5568">유튜브 출연</span></li>
+<li style="border-top:1px solid #DDE1E6;border-bottom:1px solid #DDE1E6;padding:18px 0;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between"><span style="font-weight:700">국가공인 옥외광고사 자격증</span><span style="color:#4A5568">자격번호 182010080</span></li>
+</ul>
+</div>
+</section>
+
+<section id="process" style="padding:112px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div class="stickyl" style="flex:1 1 340px;min-width:0">
+<h2 style="margin:0 0 16px;font-weight:700;font-size:40px;line-height:1.25;letter-spacing:-1px">간판 하나가<br>달리기까지</h2>
+<p style="margin:0 0 28px;max-width:26em;color:#4A5568">실측부터 사후 관리까지 여섯 단계를 대표가 직접 맡습니다. 단계마다 확인받고 다음으로 넘어가니, 중간에 말이 바뀌는 일이 없습니다.</p>
+<a href="#quote" style="display:inline-block;text-decoration:none;background:#13233F;color:#FFFFFF;padding:14px 24px;border-radius:8px;font-weight:600;font-size:16px">첫 단계 시작하기</a>
+</div>
+<ol style="flex:1 1 560px;min-width:0;list-style:none;margin:0;padding:0">
+<li style="display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#C62A35;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">1</span><span aria-hidden="true" style="flex:1;width:2px;background:#DDE1E6;margin:8px 0"></span></div>
+<div style="padding:8px 0 48px">
+<p style="margin:0 0 8px;font-weight:700;font-size:22px;letter-spacing:-0.4px">실측과 상담</p>
+<p style="margin:0 0 16px;color:#4A5568;max-width:34em">가게 사진과 간판 자리의 가로·세로를 보내주시면 바로 상담해 드립니다. 사진만으로 애매할 때는 직접 찾아가서 정확히 잽니다.</p>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">고객님</dt><dd style="margin:0;font-weight:600">사진과 대략적인 크기</dd></div>
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">간판히어로</dt><dd style="margin:0;font-weight:600">실측, 간판 종류 추천</dd></div>
+</dl>
+</div>
+</li>
+<li style="display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#13233F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">2</span><span aria-hidden="true" style="flex:1;width:2px;background:#DDE1E6;margin:8px 0"></span></div>
+<div style="padding:8px 0 48px">
+<p style="margin:0 0 8px;font-weight:700;font-size:22px;letter-spacing:-0.4px">견적</p>
+<p style="margin:0 0 16px;color:#4A5568;max-width:34em">간판 종류, 크기, 설치 위치에 맞춰 항목별로 나눈 견적을 드립니다. 처음 드린 금액에 나중에 추가 요금을 붙이지 않습니다.</p>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">고객님</dt><dd style="margin:0;font-weight:600">견적 검토</dd></div>
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">간판히어로</dt><dd style="margin:0;font-weight:600">항목별 견적서</dd></div>
+</dl>
+</div>
+</li>
+<li style="display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#13233F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">3</span><span aria-hidden="true" style="flex:1;width:2px;background:#DDE1E6;margin:8px 0"></span></div>
+<div style="padding:8px 0 48px">
+<p style="margin:0 0 8px;font-weight:700;font-size:22px;letter-spacing:-0.4px">디자인 시안</p>
+<p style="margin:0 0 16px;color:#4A5568;max-width:34em">실제 가게 사진 위에 간판을 얹은 시안을 보여드립니다. 글자 크기, 색, 위치까지 마음에 드실 때까지 고칩니다.</p>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">고객님</dt><dd style="margin:0;font-weight:600">수정 요청</dd></div>
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">간판히어로</dt><dd style="margin:0;font-weight:600">시안 제작과 수정</dd></div>
+</dl>
+</div>
+</li>
+<li style="display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#13233F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">4</span><span aria-hidden="true" style="flex:1;width:2px;background:#DDE1E6;margin:8px 0"></span></div>
+<div style="padding:8px 0 48px">
+<p style="margin:0 0 8px;font-weight:700;font-size:22px;letter-spacing:-0.4px">자재 발주와 제작</p>
+<p style="margin:0 0 16px;color:#4A5568;max-width:34em">좋은 자재와 믿을 수 있는 거래처를 직접 골라 발주하고, 외주 없이 직접 만듭니다. 제작 중인 모습도 사진으로 보내드립니다.</p>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">고객님</dt><dd style="margin:0;font-weight:600">진행 상황 확인</dd></div>
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">간판히어로</dt><dd style="margin:0;font-weight:600">자재 선정, 직접 제작</dd></div>
+</dl>
+</div>
+</li>
+<li style="display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#13233F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">5</span><span aria-hidden="true" style="flex:1;width:2px;background:#DDE1E6;margin:8px 0"></span></div>
+<div style="padding:8px 0 48px">
+<p style="margin:0 0 8px;font-weight:700;font-size:22px;letter-spacing:-0.4px">운반과 시공</p>
+<p style="margin:0 0 16px;color:#4A5568;max-width:34em">약속한 날 직접 싣고 가서 답니다. 오차가 생기지 않도록 확인하고 또 확인하며 시공합니다.</p>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">고객님</dt><dd style="margin:0;font-weight:600">설치일 일정 조율</dd></div>
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">간판히어로</dt><dd style="margin:0;font-weight:600">운반, 설치, 배선</dd></div>
+</dl>
+</div>
+</li>
+<li style="display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#13233F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">6</span></div>
+<div style="padding:8px 0 0">
+<p style="margin:0 0 8px;font-weight:700;font-size:22px;letter-spacing:-0.4px">점검과 사후 관리</p>
+<p style="margin:0 0 16px;color:#4A5568;max-width:34em">불이 제대로 들어오는지 함께 확인한 뒤 마무리합니다. 이후 문제가 생기면 처음 작업한 그 마음으로 가장 빨리 찾아갑니다.</p>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">고객님</dt><dd style="margin:0;font-weight:600">사용 중 불편 알려주기</dd></div>
+<div style="display:flex;gap:8px"><dt style="color:#6B7483">간판히어로</dt><dd style="margin:0;font-weight:600">수정 작업, 빠른 A/S</dd></div>
+</dl>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="reviews" style="background:#F1F3F6;padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:40px">
+<div><h2 style="margin:0 0 8px;font-weight:700;font-size:40px;letter-spacing:-1px">사장님들이 남긴 후기</h2><p style="margin:0;color:#4A5568">당근에 남겨주신 후기 10개, 모두 별점 5점입니다.</p></div>
+<a href="https://www.daangn.com/kr/local-profile/%EA%B0%84%ED%8C%90%ED%9E%88%EC%96%B4%EB%A1%9C-wrpeonzy1jg2/" style="font-weight:700;font-size:16px">당근에서 후기 전체 보기</a>
+</div>
+<div class="rv" style="columns:3 300px;column-gap:20px">
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">신사동에서 15년간 운영해 온 블럭방입니다!
+눈에 확 띄는 간판과 창문시트 작업으로
+건물 자체가 화사해졌어요!
+노오란 꿀벌따라 저희 가게도 아이들이 많이 찾는 벌집이 될것 같아요!
+합리적인 비용으로 최고의 퀄리티를 설치해 주신 사장님 정말 애쓰셨습니다!
+전선이슈로 곤란하셨을텐데 잘 설명해 주시고 도와주셔서 감사합니다^^
+주변에 무조건 소개하고 싶은 곳이랍니다!</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">블럭비</span><br>서울시 은평구 응암동, 2026년 11월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">오픈한 지 2개월, 드디어 간판을 올렸습니다☺️
+저희 가게가 까다로운 상황인데도 항상 친절하게 응대해 주신 사장님께 정말 감사드립니다🙇‍♂️
+처음엔 여러 업체에 상담받아보고 견적도 받아봤지만 간판히어로 사장님 만나보고 그냥 여기서 하기로 마음먹었습니다!
+그만큼 처음부터 진심으로 같이 고민해 주시고 이익보다 옳음을 추구하시는 모습에 리스펙했습니다🫡
+간판 고민하시는 사장님들, 당연히 비용도 중요한 부분이지만 한 번 설치하면 오래 써야 하는데 여기서 하시면 장기적으로 비용을 더 아낄 수 있다고 확신합니다!
+물론 가격도 합리적이었습니다😁
+사장님이 오셔서 직접 시공하시니 퀄리티도 보장됩니다👏👏
+고생 많으셨습니다! 사업이 잘되어 확장하게 되면 또 뵙겠습니다🤝</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">깨미는오늘도열씨밍</span><br>서울시 도봉구 방학제1동, 2026년 11월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">사업장 인수하면서 간판과 창문선팅 교체가 제일 시급했는데 후기 믿고 간판히어로에서 견적받았어요. 먼곳까지 바로 오셔서 상담해주시고 소통이 잘 되어서 비교많이 않하고 결정했는데 모든과정이 순조롭고 깔끔했습니다.주변에 추천할 만 한 업체에요:)</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">제나케이</span><br>경기 고양시 덕양구 원흥동, 2026년 11월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">샵이 작고 낡은 건물이라 어떤 간판이나 시트지를 해도 이쁘지는 않을 것 같았는데
+메인간판없이 돌출간판이랑 시트지 작업만으로도 너무 만족스럽게 바뀐 것 같아요!!
+시트지 시안도 알아서 너무 이쁘게 작업해주셔서 작은 샵에 시트지 로고 하나만으로도 엄청난 포인트가 돼요!
+다음에 더 좋은 샵으로 이전하면 그때는 더 이쁜 메인간판도 하고싶네용😀</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">직장인</span><br>서울시 마포구 염리동, 2026년 11월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">교습소 오픈 준비하면서 간판이랑 시트지 업체 찾다가 당근에서 평이 좋아서 맡겼는데, 결과물이 너무 잘 나와서 기분 좋네요ㅎㅎ
+시안 작업부터 최종 시공까지 군더더기 없이 깔끔하게 진행해 주셨어요. 마감 처리도 꼼꼼하고 전체적인 분위기가 확 살아서 정말 마음에 듭니다. 믿고 맡길 수 있는 곳 찾아서 다행이에요. 예쁘게 잘 해주셔서 감사합니다~^^</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">richyoung</span><br>경기 광명시 소하1동, 2026년 11월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">당근 후기가 좋아서 견적 요청드렸는데
+아~~!!!왜 후기가 좋은지 알겠네요.
+ 100%1000%만족합니다
+예전에 다른 업체 간판했을때는 음...간판이구나 했었는데  간판 히어로는 정성껏 디자인 해주시고 피드백을
+너무너무 잘해주셔서 제가 넘 죄송할 정도 였어요
+뭐지뭐지???이가격에 이렇게 까지 해주신다고???
+무지무지 바쁘신데도 무지무지 섬세하시고 문의드리면
+막히는 부분 바로바로 열심히 해결해 해주세요!!!!
+진심 파주 고양 시 간판히어로 가 모두 접수할것
+같네요~!!
+넘 감사드리고 항상 응원하겠습니다!!
+간판 히어로 홧팅요~!!!</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">여름</span><br>경기 파주시 금촌동, 2026년 10월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">영어학원 시트지 /돌출 간판 시공 했습니다.
+젊은 사장님이 꼼꼼하게 잘해 주셔서 전화번호 저장해 뒀습니다^^ 앞으로 간판 시트지는 사장님께 연락 드릴께요
+번창하세요~</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">HOORAY</span><br>서울시 서대문구 남가좌제2동, 2026년 10월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">상담도 친절하게 해주시고 꼼꼼하게 작업해주셔요
+무엇보다 자재를 좋은걸 써주시는게 느껴지더라구요!
+앞으로도 간판 할 일 있다면 무조건 여기 이용 할 예정입니다👍🏼
+사장님 번창하세요😄</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">노노나노</span><br>경기 고양시 덕양구 향동동, 2026년 10월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">사무실 입구가 훨씬 깔끔하고 눈에  잘~띄어서 정말 만족합니다
+대표님의 상담부터 디자인,제작,설치
+전반적으로 신속하고 친절하게 진행해주셔서
+감사드립니다 
+고생 많으셨습니다 
+깔끔한 시공으로 더욱 믿음이가는 
+간판 히어로입니다</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">토끼공주</span><br>서울시 은평구 불광제1동, 2026년 10월 당근 후기</figcaption>
+</figure>
+<figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
+<blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">젊은 사장님이신데 친절성실하시고 원하는대로 예쁘게 잘해주십니다~감사합니다</blockquote>
+<figcaption style="font-size:14px;color:#4A5568"><span style="font-weight:700;color:#13233F">힐링</span><br>서울시 서대문구 연희동, 2026년 9월 당근 후기</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section aria-label="시공 사례" style="padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:40px">
+<h2 style="margin:0;font-weight:700;font-size:40px;letter-spacing:-1px">최근에 단 간판</h2>
+<a href="https://instagram.com/sign_hero_" style="font-weight:700;font-size:16px">인스타그램에서 더 보기</a>
+</div>
+<div class="recent" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<img loading="lazy" decoding="async" src="/_blob/dbadf5f19c2c9960f815c3fbeff9299a" alt="PE QUODS 후광 채널 간판 야간 점등" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
+<img loading="lazy" decoding="async" src="/_blob/6db5d79d3d3f10946cd9d4129ad55ac6" alt="치즈당 카스텔라 전문점 대형 판 간판" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
+<img loading="lazy" decoding="async" src="/_blob/0e1e1b83afd8bd464ed39e7dc891f613" alt="투오브어스 실내 후광 입체 로고" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
+</div>
+</div>
+</section>
+
+<section id="quote" style="background:#13233F;color:#FFFFFF;padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto">
+
+<div class="qgrid">
+<div style="min-width:0">
+<h2 style="margin:0 0 12px;font-weight:700;font-size:40px;letter-spacing:-1px">견적 받기</h2>
+<p style="margin:0 0 32px;max-width:30em;color:#C9D0DA">성함과 연락처를 남겨주시면 대표가 직접 연락드립니다.</p>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<label class="fld" style="flex:1 1 180px"><span class="fl">성함 <span style="font-weight:400">(필수)</span></span>
+<input name="name" required autocomplete="name" placeholder="예: 홍길동"></label>
+<label class="fld" style="flex:1 1 180px"><span class="fl">가게 이름</span>
+<input name="shop" autocomplete="organization" placeholder="예: 행복분식"></label>
+</div>
+<label class="fld"><span class="fl">연락처 <span style="font-weight:400">(필수)</span></span>
+<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678"></label>
+<label class="fld"><span class="fl">상담 내용</span>
+<textarea name="message" rows="7" placeholder="예)&#10;지역: 서울 은평구 응암동&#10;간판 종류: 채널 간판 (돌출 간판도 고민 중)&#10;설치 위치: 1층 정면, 가로 약 5m&#10;원하는 시기: 1월 중순 오픈 예정&#10;기타: 기존 간판 철거도 필요해요" style="line-height:1.6;resize:vertical"></textarea></label>
+<p style="margin:-12px 0 0;font-size:13px;color:#C9D0DA">지역, 간판 종류, 설치 위치, 원하는 시기처럼 아는 만큼만 적어주세요. 가게 사진은 카카오톡으로 보내주시면 더 정확합니다.</p>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin:0;color:#FFB4B9;font-size:15px">{{ errorText }}</p>
+</sc-if>
+<button type="submit" style="font:inherit;font-weight:700;font-size:17px;padding:16px;border-radius:6px;border:0;background:#C62A35;color:#FFFFFF;cursor:pointer;min-height:52px">{{ submitLabel }}</button>
+<p style="margin:0;font-size:13px;color:#C9D0DA">보내주신 성함과 연락처는 견적 상담에만 사용합니다.</p>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="border:1px solid #3A4A66;border-radius:16px;padding:28px">
+<p style="margin:0 0 6px;font-weight:700;font-size:22px">견적 요청을 보냈습니다</p>
+<p style="margin:0 0 20px;color:#C9D0DA">{{ sentLine }} 확인하는 대로 대표가 직접 연락드립니다.</p>
+<button type="button" onClick="{{ reset }}" style="font:inherit;font-size:16px;padding:12px 18px;border-radius:6px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;cursor:pointer">다른 견적도 요청하기</button>
+</div>
+</sc-if>
+</div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<h2 style="margin:0;font-weight:700;font-size:40px;letter-spacing:-1px">시공 사례</h2>
+</div>
+<div role="group" aria-label="간판 종류" class="kinds" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ kinds }}" as="k" hint-placeholder-count="7">
+<button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.pressed }}" style="{{ k.style }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<div role="region" aria-roledescription="carousel" aria-label="종류별 시공 사진" class="gal drag" onPointerDown="{{ galDown }}" onPointerUp="{{ galUp }}" style="position:relative;width:100%;border-radius:16px;overflow:hidden;background:#E6E9ED">
+<div class="spill" style="position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:0;padding:2px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(19,35,63,.16);color:#13233F">
+<button type="button" class="sbtn" onClick="{{ prev }}" aria-label="이전 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span aria-live="polite" style="min-width:30px;text-align:center;font-size:12px;line-height:1;font-variant-numeric:tabular-nums"><span style="font-weight:700">{{ slideNo }}</span><span style="color:#8A94A3"> / {{ slideTotal }}</span></span>
+<button type="button" class="sbtn" onClick="{{ next }}" aria-label="다음 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+<sc-if value="{{ isChannel }}" hint-placeholder-val="{{ true }}">
+<div class="track" style="display:flex;height:100%;transform:{{ trackX }}">
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/dbadf5f19c2c9960f815c3fbeff9299a" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/dbadf5f19c2c9960f815c3fbeff9299a" alt="PE QUODS 후광 채널 간판 야간 점등" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/d6219292fbf0dae2bac57e1afa714efb" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/d6219292fbf0dae2bac57e1afa714efb" alt="요가·필라테스 학원 LED 채널 간판 야간 점등" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/814a237fac925a3f69f1dbf18d8f50b3" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/814a237fac925a3f69f1dbf18d8f50b3" alt="큐브플레이스 헤어살롱 건물 모서리 채널 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/fb3aaf31129f77e86d8f2aa9f21e605c" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/fb3aaf31129f77e86d8f2aa9f21e605c" alt="선데이 런드리 무인세탁소 전면 간판과 돌출 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/66b9cbc70a04eb4bd16792bcf44d8ec6" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/66b9cbc70a04eb4bd16792bcf44d8ec6" alt="마을 입구 돌담에 설치한 채널 간판 환영 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/315e8ad40b0fc7b3f6da19a164fdb174" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/315e8ad40b0fc7b3f6da19a164fdb174" alt="건물 외곽 LED 라인 조명과 네온 간판 야경" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+</div>
+</sc-if>
+<sc-if value="{{ isAcrylic }}" hint-placeholder-val="{{ false }}">
+<div class="track" style="display:flex;height:100%;transform:{{ trackX }}">
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/6db5d79d3d3f10946cd9d4129ad55ac6" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/6db5d79d3d3f10946cd9d4129ad55ac6" alt="치즈당 카스텔라 전문점 대형 판 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/e9bb3fa198dd2d780905980631f88499" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/e9bb3fa198dd2d780905980631f88499" alt="층별 안내 무지개색 아크릴 조명 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/281a1cc5f2fead3df873d50ca01e7b09" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/281a1cc5f2fead3df873d50ca01e7b09" alt="통신사 매장 판 간판 시공 현장" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/72b17b90df44fd4eac65b599c30bb396" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/72b17b90df44fd4eac65b599c30bb396" alt="카페와 헤어살롱 간판이 함께 있는 건물 전경" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+</div>
+</sc-if>
+<sc-if value="{{ isFlex }}" hint-placeholder-val="{{ false }}">
+<div class="track" style="display:flex;height:100%;transform:{{ trackX }}">
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/e4d20f1d1a345f3f0b296d132209ca26" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/e4d20f1d1a345f3f0b296d132209ca26" alt="팀코리아 대형 실사 출력 판넬" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+</div>
+</sc-if>
+<sc-if value="{{ isBlade }}" hint-placeholder-val="{{ false }}">
+<div class="track" style="display:flex;height:100%;transform:{{ trackX }}">
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/e53c8ee8e1eebfd29cf26f4ce39426e5" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/e53c8ee8e1eebfd29cf26f4ce39426e5" alt="미르미르 디자인 돌출 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/2679656f93f957e0b53db4532a0d9271" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/2679656f93f957e0b53db4532a0d9271" alt="미르미르 디자인 돌출 간판 다른 각도" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+</div>
+</sc-if>
+<sc-if value="{{ isIndoor }}" hint-placeholder-val="{{ false }}">
+<div class="track" style="display:flex;height:100%;transform:{{ trackX }}">
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/0e1e1b83afd8bd464ed39e7dc891f613" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/0e1e1b83afd8bd464ed39e7dc891f613" alt="투오브어스 실내 후광 입체 로고" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/31d622074205b26ecf29613db789c7f5" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/31d622074205b26ecf29613db789c7f5" alt="공연장 무대 위 네온 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/ee651d2a6cc36fba3e23f1673555e3d4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/ee651d2a6cc36fba3e23f1673555e3d4" alt="위드봄산부인과 입구 후광 입체 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/2cd1d541a0755e926d022aaad1c7adcd" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/2cd1d541a0755e926d022aaad1c7adcd" alt="미술학원 입구 벽면 입체 문자 사인과 창문 그래픽 시트" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/ca89442430f9c78323b1d0785a47bfba" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/ca89442430f9c78323b1d0785a47bfba" alt="알바트로스 사무실 벽면 로고 시공 중인 박현우 대표" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/905738ae99d7ba319a168f0245a589df" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/905738ae99d7ba319a168f0245a589df" alt="335 키친 실내 입체 문자 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/bb77cfa3790f2c47b92d549be3bd3da0" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/bb77cfa3790f2c47b92d549be3bd3da0" alt="주짓수 체육관 벽면 로고와 입체 문자" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/538e1601c42eb618f4cb4b26d4e6ef02" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/538e1601c42eb618f4cb4b26d4e6ef02" alt="베트남 식당 헤어라인 스테인리스 명판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/6025c34d38663df68233ecbfd17a95cb" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/6025c34d38663df68233ecbfd17a95cb" alt="사무실 인조잔디 벽면 입체 로고 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img loading="lazy" decoding="async" src="/_blob/83f92810e3dea76a7404460f19c13f6f" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img loading="lazy" decoding="async" src="/_blob/83f92810e3dea76a7404460f19c13f6f" alt="전시 부스 벽면 그래픽 시공" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
+</div>
+</sc-if>
+</div>
+<p style="margin:0;font-size:15px;color:#C9D0DA">간판 종류를 고르면 그 종류로 작업한 간판을 넘겨 볼 수 있습니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="area" style="padding:96px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 360px;min-width:0">
+<h2 style="margin:0 0 16px;font-weight:700;font-size:40px;letter-spacing:-1px">어디까지 가나요?</h2>
+<p style="margin:0;max-width:28em;color:#4A5568">서울은 거의 모든 구에 가고, 경기도도 출장 설치합니다. 사무실은 경기도 고양시 일산에 있습니다. 지역이 애매하면 편하게 물어봐 주세요.</p>
+</div>
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div style="border-top:2px solid #13233F;padding-top:16px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px"><p style="margin:0;font-weight:700;font-size:22px">서울</p><p style="margin:0;font-size:15px;color:#4A5568">25개 구</p></div><ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;font-size:15px;font-weight:500" class="gu">
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강남구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강동구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강북구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강서구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">관악구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">광진구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">구로구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">금천구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">노원구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">도봉구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">동대문구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">동작구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">마포구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">서대문구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">서초구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">성동구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">성북구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">송파구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">양천구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">영등포구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">용산구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">은평구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">종로구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">중구</li>
+<li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">중랑구</li>
+</ul></div>
+<div style="border-top:2px solid #13233F;padding-top:16px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px"><p style="margin:0;font-weight:700;font-size:22px">경기도</p><p style="margin:0;font-size:15px;color:#4A5568">사무실 고양시 일산</p></div><p style="margin:0;color:#4A5568">[주로 가는 경기 지역을 적어주세요]</p></div>
+</div>
+</div>
+</section>
+
+<footer style="background:#13233F;color:#FFFFFF;padding:56px 24px 28px;border-top:1px solid #2A3A57">
+<div style="max-width:1200px;margin:0 auto">
+<div class="fgrid">
+<div class="fbrand" style="min-width:0">
+<div style="display:flex;align-items:center;gap:12px">
+<img src="/_blob/3b7006442f8377b767de4782c975ae10" alt="" style="height:44px;width:auto;display:block">
+<span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:700;font-size:22px;letter-spacing:-0.4px">간판히어로</span><span style="font-size:13px;color:#C9D0DA">국가공인 옥외광고사 박현우</span></span>
+</div>
+<p style="margin:14px 0 0;max-width:22em;color:#C9D0DA;font-size:15px">제대로, 제 값 하는 간판을 만들어 답니다. 서울 전 지역과 경기도까지 찾아갑니다.</p>
+<a href="tel:01038860990" class="ftel">010-3886-0990</a>
+</div>
+<nav aria-label="문의" style="min-width:0">
+<p class="fh">문의</p>
+<ul class="fcl">
+<li><a class="fch" href="https://open.kakao.com/o/sA6rMTMe"><span class="fchl">카카오톡</span><span class="fci" style="background:#FEE500;color:#191919"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.5 20l3.6-2.3c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-7s-4-7-9-7z" fill="currentColor"></path></svg></span><span class="fct"><b>오픈채팅 상담</b><span>가게 사진 보내고 바로 상담</span></span><svg class="fcar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+<li><a class="fch" href="mailto:signhero@naver.com"><span class="fchl">이메일</span><span class="fci" style="background:#3A4A66"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg></span><span class="fct"><b>signhero@naver.com</b><span>자료와 파일은 메일로</span></span><svg class="fcar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+<li><a class="fcta2" href="#quote">무료 견적 받기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+</ul>
+</nav>
+<nav aria-label="채널" style="min-width:0">
+<p class="fh">채널</p>
+<ul class="fcl">
+<li><a class="fch" href="https://www.youtube.com/channel/UCaWlb8SKNYlGlhd9FUQsAcQ"><span class="fci" style="background:#E62117"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor"></path></svg></span><span class="fchl">유튜브</span><span class="fct"><b>@간판히어로</b><span>간판 만들고 다는 과정 영상</span></span><svg class="fcar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+<li><a class="fch" href="https://instagram.com/sign_hero_"><span class="fci" style="background:#D6246E"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg></span><span class="fchl">인스타그램</span><span class="fct"><b>@sign_hero_</b><span>최근에 단 간판 사진 모음</span></span><svg class="fcar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+<li><a class="fch" href="https://www.daangn.com/kr/local-profile/%EA%B0%84%ED%8C%90%ED%9E%88%EC%96%B4%EB%A1%9C-wrpeonzy1jg2/"><span class="fci" style="background:#E8620C"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 9.4c-1.6-1.6-4.1-1.6-5.7 0L3.5 20.5l11.1-5.4c1.6-1.6 1.6-4.1 0-5.7z"></path><path d="M14.6 9.4l3.4-3.4M14.6 9.4l.9-5.4M14.6 9.4l5.4-.9"></path></svg></span><span class="fchl">당근마켓</span><span class="fct"><b>간판히어로 비즈프로필</b><span>후기 10개, 모두 별점 5점</span></span><svg class="fcar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+</ul>
+</nav>
+</div>
+<div style="margin-top:40px;padding-top:20px;border-top:1px solid #2A3A57;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end;font-size:13px;line-height:1.8;color:#A9B4C4">
+<p style="margin:0;max-width:52em;display:flex;flex-wrap:wrap;gap:0 16px"><span>상호 간판히어로</span><span>대표 박현우</span><span>사업자등록번호 584-65-00813</span><span>옥외광고사 자격번호 182010080</span><span>경기도 고양시 일산동구</span></p>
+<p style="margin:0;display:flex;gap:20px;align-items:center;white-space:nowrap"><span>© 2026 간판히어로</span><a class="fa" href="#top">맨 위로</a></p>
+</div>
+</div>
+</footer>
+<nav class="mbar" aria-label="빠른 문의">
+<a class="mb2" href="tel:01038860990"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>전화</a>
+<a class="mb2" href="https://open.kakao.com/o/sA6rMTMe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>카카오톡</a>
+<a class="mb1" href="#quote">무료 견적 받기</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={kind:'channel',slide:0,aboutSlide:0,sent:false,sentName:'',error:'',active:''};}
+  aboutGo(i){const AN=5;this.aboutLast=Date.now();this.setState({aboutSlide:((i%AN)+AN)%AN});}
+  componentDidMount(){
+    this.aboutLast=Date.now();
+    this.autoTimer=setInterval(()=>{
+      if(this.aboutHeld||document.hidden)return;
+      if(Date.now()-(this.aboutLast||0)<2900)return;
+      this.aboutGo(this.state.aboutSlide+1);
+    },500);
+    if(typeof IntersectionObserver==='undefined')return;
+    this.io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)this.setState({active:e.target.id});});},{rootMargin:'-80px 0px -65% 0px'});
+    ['about','process','reviews','quote','area'].forEach(id=>{const el=document.getElementById(id);if(el)this.io.observe(el);});
+  }
+  componentWillUnmount(){clearInterval(this.autoTimer);if(this.io)this.io.disconnect();}
+  renderVals(){
+    const s=this.state, COUNTS={channel:6,acrylic:4,flex:1,blade:2,indoor:10}, N=COUNTS[s.kind]||1;
+    const kinds=[['channel','채널 간판'],['acrylic','아크릴 간판'],['flex','플렉스 간판'],['blade','돌출 간판'],['indoor','실내 사인물']];
+    const k=s.kind, i=s.slide;
+    const kindLabel=kinds.find(x=>x[0]===k)[1];
+    const pill=(on)=>'font:inherit;font-size:15px;padding:10px 16px;min-height:44px;border-radius:6px;cursor:pointer;border:1px solid '+(on?'#FFFFFF':'#3A4A66')+';background:'+(on?'#FFFFFF':'transparent')+';color:'+(on?'#13233F':'#FFFFFF')+';font-weight:'+(on?'700':'500');
+    const nav=[['about','소개'],['process','진행 과정'],['reviews','후기'],['quote','시공 사례'],['area','출장 지역']];
+    const navItems=nav.map(([id,label])=>{const on=s.active===id;return {href:'#'+id,label,current:on?'location':'false',
+      style:'color:'+(on?'#13233F':'#4A5568')+';font-weight:'+(on?'600':'400')+';border-bottom-color:'+(on?'#C62A35':'transparent')};});
+    const AN=5;
+    return {
+      navItems,
+      kinds:kinds.map(([id,label])=>({label,pressed:String(k===id),style:pill(k===id),pick:()=>this.setState({kind:id,slide:0})})),
+      isChannel:k==='channel', isAcrylic:k==='acrylic', isFlex:k==='flex', isBlade:k==='blade', isAframe:k==='aframe', isFilm:k==='film', isIndoor:k==='indoor',
+      kindLabel, counter:(i+1)+' / '+N, slideNo:i+1, slideTotal:N, trackX:'translateX(-'+(i*100)+'%)',
+      prev:()=>this.setState({slide:(i+N-1)%N}),
+      next:()=>this.setState({slide:(i+1)%N}),
+      dots:Array.from({length:N},(_,j)=>({label:(j+1)+'번째 사진 보기',current:j===i?'true':'false',
+        style:'width:'+(j===i?'28px':'10px')+';height:10px;border-radius:5px;border:0;padding:0;cursor:pointer;background:'+(j===i?'#FFFFFF':'#3A4A66'),
+        go:()=>this.setState({slide:j})})),
+      aboutX:'translateX(-'+(s.aboutSlide*100)+'%)', aboutCounter:(s.aboutSlide+1)+' / '+AN, aboutNo:s.aboutSlide+1, aboutTotal:AN,
+      aboutPrev:()=>this.aboutGo(s.aboutSlide-1), aboutNext:()=>this.aboutGo(s.aboutSlide+1),
+      aboutDots:Array.from({length:AN},(_,j)=>j).map(j=>({label:(j+1)+'번째 작업 사진 보기',current:j===s.aboutSlide?'true':'false',
+        style:'width:'+(j===s.aboutSlide?'24px':'8px')+';height:8px;border-radius:4px;border:0;padding:0;cursor:pointer;background:'+(j===s.aboutSlide?'#13233F':'#C3C9D0'),
+        go:()=>this.aboutGo(j)})),
+      aboutDown:(e)=>{this.ax=e.clientX;}, aboutUp:(e)=>{const d=e.clientX-(this.ax??e.clientX);this.ax=null;if(Math.abs(d)>40)this.aboutGo(s.aboutSlide+(d<0?1:-1));},
+      aboutHold:()=>{this.aboutHeld=true;}, aboutRelease:()=>{this.aboutHeld=false;},
+      galDown:(e)=>{this.gx=e.clientX;}, galUp:(e)=>{const d=e.clientX-(this.gx??e.clientX);this.gx=null;if(Math.abs(d)>40)this.setState({slide:(i+(d<0?1:N-1))%N});},
+      notSent:!s.sent, sent:s.sent, hasError:!!s.error, errorText:s.error, submitLabel:'견적 요청 보내기',
+      sentLine:(s.sentName?s.sentName+'님, ':'')+'견적 요청을 잘 받았습니다.',
+      submit:(e)=>{e.preventDefault();const f=e.target.elements;const name=(f.namedItem('name').value||'').trim(),tel=(f.namedItem('tel').value||'').trim();
+        if(!name||!tel){this.setState({error:'성함과 연락처를 적어주세요.'});return;}
+        this.setState({sent:true,sentName:name,error:''});},
+      reset:()=>this.setState({sent:false,sentName:''})
+    };
+  }
+}
+</script>
+</body>
+</html>
