@@ -65,7 +65,7 @@ apps-script/        견적 메일 발송용 구글 앱스 스크립트와 설정
 보내기를 누르면 구글 앱스 스크립트를 거쳐 사장님 Gmail이 signhero@naver.com으로 견적 메일을 보냅니다.
 설정 방법은 `apps-script/README.md`에 있습니다.
 
-> **지금 연결된 접수 주소는 테스트용입니다.** 정식 주소로 바꿀 때는 `index.html`에서 `var SCRIPT_URL =` 줄을 찾아 따옴표 안 주소만 바꾸면 됩니다.
+> 견적 접수 주소를 바꿀 때는 `index.html`에서 `var SCRIPT_URL =` 줄을 찾아 따옴표 안 주소만 바꾸면 됩니다.
 
 ## 후기 업데이트
 
