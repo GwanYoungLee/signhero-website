@@ -18,22 +18,19 @@ apps-script/        견적 메일 발송용 구글 앱스 스크립트와 설정
 
 ## 사진 넣는 방법
 
-코드는 고칠 필요 없습니다. `assets/images/` 폴더에 아래 이름의 **jpg** 파일을 올리면 해당 자리에 자동으로 들어갑니다.
-파일이 없는 자리는 회색 칸으로 남습니다.
+시공 사례 사진은 `assets/images/`에 종류별 이름으로 들어 있습니다.
 
-| 자리 | 파일 이름 |
+| 자리 | 지금 들어 있는 사진 |
 | --- | --- |
-| 사장님 작업 사진 (슬라이드 4장) | `about-1.jpg` ~ `about-4.jpg` |
-| 최근에 단 간판 (3장) | `case-1.jpg` ~ `case-3.jpg` |
-| 채널 간판 시공 사례 | `channel-1.jpg` ~ `channel-3.jpg` |
-| 아크릴 간판 | `acrylic-1.jpg` ~ `acrylic-3.jpg` |
-| 플렉스 간판 | `flex-1.jpg` ~ `flex-3.jpg` |
-| 돌출 간판 | `blade-1.jpg` ~ `blade-3.jpg` |
-| 입간판 | `aframe-1.jpg` ~ `aframe-3.jpg` |
-| 유리 썬팅 | `film-1.jpg` ~ `film-3.jpg` |
-| 실내 사인물 | `indoor-1.jpg` ~ `indoor-3.jpg` |
+| 사장님 작업 사진 (자동 슬라이드) | `about-1.jpg` ~ `about-5.jpg` |
+| 시공 사례: 채널 간판 | `channel-1.jpg` ~ `channel-6.jpg` |
+| 시공 사례: 아크릴 간판 | `acrylic-1.jpg` ~ `acrylic-4.jpg` |
+| 시공 사례: 플렉스 간판 | `flex-1.jpg` |
+| 시공 사례: 돌출 간판 | `blade-1.jpg`, `blade-2.jpg` |
+| 시공 사례: 실내 사인물 | `indoor-1.jpg` ~ `indoor-10.jpg` |
 
-GitHub 저장소에서 `assets/images` 폴더로 들어가 **Add file → Upload files**로 올리면 됩니다.
+새 사진을 추가하거나 순서를 바꾸려면 사진을 Claude에게 보내 주세요. 종류를 나눠 슬라이드에 넣고 여기에 올립니다.
+입간판과 유리 썬팅은 사진이 생기면 다시 종류 버튼에 추가합니다.
 
 ### 사진이 많아도 느려지지 않게
 
