@@ -9,6 +9,7 @@
 <meta property="og:description" content="제대로, 제 값 하는 간판을 만들어 답니다. 1년 이내 A/S 0건.">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -73,6 +74,15 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 @media (prefers-reduced-motion: reduce){.spill.fade{animation:none}}
 .adot{width:8px;height:8px;border-radius:4px;border:0;padding:0;cursor:pointer;background:#C3C9D0;transition:width .2s}
 .adot[aria-current="true"]{width:24px;background:#13233F}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden}
+.kind-slides .slide{background:#1C2F52}
+#about .slide{background:#DDE1E6}
+.slide img{display:block;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.slide img.on{opacity:1}
+.slide .bg{position:absolute;inset:0;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
+.slide .fg{position:relative;object-fit:contain}
+#about .slide .fg{object-fit:cover}
+.pill[hidden]{display:none}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .nl[aria-current="location"]{color:#13233F;font-weight:600;border-bottom-color:#C62A35}
 </style>
@@ -140,15 +150,10 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <div role="region" aria-roledescription="carousel" aria-label="사장님 작업 사진" class="drag" style="position:relative;width:100%;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden;background:#DDE1E6">
 <div class="spill" style="position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:0;padding:2px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(19,35,63,.16);color:#13233F">
 <button type="button" class="sbtn" id="about-prev" aria-label="이전 작업 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
-<span aria-live="polite" style="min-width:30px;text-align:center;font-size:12px;line-height:1;font-variant-numeric:tabular-nums"><span style="font-weight:700"><span id="about-no">1</span></span><span style="color:#8A94A3"> / <span id="about-total">4</span></span></span>
+<span aria-live="polite" style="min-width:30px;text-align:center;font-size:12px;line-height:1;font-variant-numeric:tabular-nums"><span style="font-weight:700"><span id="about-no">1</span></span><span style="color:#8A94A3"> / <span id="about-total">-</span></span></span>
 <button type="button" class="sbtn" id="about-next" aria-label="다음 작업 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
 </div>
 <div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%"><img src="assets/images/about-1.jpg" loading="lazy" decoding="async" alt="카페 벽면에 대형 그래픽을 시공하는 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
-<div style="flex:0 0 100%;height:100%"><img src="assets/images/about-2.jpg" loading="lazy" decoding="async" alt="유리 파티션에 시트지를 붙이기 전 치수를 재는 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:45% center;display:block"></div>
-<div style="flex:0 0 100%;height:100%"><img src="assets/images/about-3.jpg" loading="lazy" decoding="async" alt="KBS 생생정보 청춘시대에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
-<div style="flex:0 0 100%;height:100%"><img src="assets/images/about-5.jpg" loading="lazy" decoding="async" alt="MBN 생생정보마당에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
-<div style="flex:0 0 100%;height:100%"><img src="assets/images/about-4.jpg" loading="lazy" decoding="async" alt="유튜브 간판기술자 인터뷰에 출연한 박현우 대표" draggable="false" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
 </div>
 </div>
 </div>
@@ -384,9 +389,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <a href="https://instagram.com/sign_hero_" style="font-weight:700;font-size:16px">인스타그램에서 더 보기</a>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
-<img src="assets/images/channel-3.jpg" loading="lazy" decoding="async" alt="PE QUODS 후광 채널 간판 야간 점등" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
-<img src="assets/images/acrylic-1.jpg" loading="lazy" decoding="async" alt="치즈당 카스텔라 전문점 대형 판 간판" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
-<img src="assets/images/indoor-4.jpg" loading="lazy" decoding="async" alt="투오브어스 실내 후광 입체 로고" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
+<img src="assets/images/channel/6.jpg" loading="lazy" decoding="async" alt="PE QUODS 후광 채널 간판 야간 점등" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
+<img src="assets/images/acrylic/4.jpg" loading="lazy" decoding="async" alt="치즈당 카스텔라 전문점 대형 판 간판" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
+<img src="assets/images/indoor/10.jpg" loading="lazy" decoding="async" alt="투오브어스 실내 후광 입체 로고" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
 </div>
 </div>
 </section>
@@ -431,60 +436,26 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 </div>
 <div role="group" aria-label="간판 종류" style="display:flex;flex-wrap:wrap;gap:8px">
 <button type="button" class="pill" data-kind="channel" aria-pressed="true">채널 간판</button>
-<button type="button" class="pill" data-kind="acrylic" aria-pressed="false">아크릴 간판</button>
-<button type="button" class="pill" data-kind="flex" aria-pressed="false">플렉스 간판</button>
-<button type="button" class="pill" data-kind="blade" aria-pressed="false">돌출 간판</button>
-<button type="button" class="pill" data-kind="indoor" aria-pressed="false">실내 사인물</button>
+<button type="button" class="pill" data-kind="acrylic" aria-pressed="false" hidden>아크릴 간판</button>
+<button type="button" class="pill" data-kind="flex" aria-pressed="false" hidden>플렉스 간판</button>
+<button type="button" class="pill" data-kind="blade" aria-pressed="false" hidden>돌출 간판</button>
+<button type="button" class="pill" data-kind="aframe" aria-pressed="false" hidden>입간판</button>
+<button type="button" class="pill" data-kind="film" aria-pressed="false" hidden>유리 썬팅</button>
+<button type="button" class="pill" data-kind="indoor" aria-pressed="false" hidden>실내 사인물</button>
 </div>
 <div role="region" aria-roledescription="carousel" aria-label="종류별 시공 사진" class="gal drag" style="position:relative;width:100%;border-radius:16px;overflow:hidden;background:#E6E9ED">
 <div class="spill" style="position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:0;padding:2px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(19,35,63,.16);color:#13233F">
 <button type="button" class="sbtn" id="slide-prev" aria-label="이전 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
-<span aria-live="polite" style="min-width:30px;text-align:center;font-size:12px;line-height:1;font-variant-numeric:tabular-nums"><span style="font-weight:700"><span id="slide-no">1</span></span><span style="color:#8A94A3"> / <span id="slide-total">6</span></span></span>
+<span aria-live="polite" style="min-width:30px;text-align:center;font-size:12px;line-height:1;font-variant-numeric:tabular-nums"><span style="font-weight:700"><span id="slide-no">1</span></span><span style="color:#8A94A3"> / <span id="slide-total">-</span></span></span>
 <button type="button" class="sbtn" id="slide-next" aria-label="다음 사진"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
 </div>
-<div class="kind-slides" data-kind="channel" style="height:100%">
-<div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/channel-3.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/channel-3.jpg" loading="lazy" decoding="async" alt="PE QUODS 후광 채널 간판 야간 점등" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/channel-1.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/channel-1.jpg" loading="lazy" decoding="async" alt="요가·필라테스 학원 LED 채널 간판 야간 점등" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/channel-5.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/channel-5.jpg" loading="lazy" decoding="async" alt="큐브플레이스 헤어살롱 건물 모서리 채널 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/channel-4.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/channel-4.jpg" loading="lazy" decoding="async" alt="선데이 런드리 무인세탁소 전면 간판과 돌출 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/channel-2.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/channel-2.jpg" loading="lazy" decoding="async" alt="마을 입구 돌담에 설치한 채널 간판 환영 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/channel-6.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/channel-6.jpg" loading="lazy" decoding="async" alt="건물 외곽 LED 라인 조명과 네온 간판 야경" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-</div>
-</div>
-<div class="kind-slides" data-kind="acrylic" style="height:100%" hidden>
-<div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/acrylic-1.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/acrylic-1.jpg" loading="lazy" decoding="async" alt="치즈당 카스텔라 전문점 대형 판 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/acrylic-3.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/acrylic-3.jpg" loading="lazy" decoding="async" alt="층별 안내 무지개색 아크릴 조명 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/acrylic-2.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/acrylic-2.jpg" loading="lazy" decoding="async" alt="통신사 매장 판 간판 시공 현장" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/acrylic-4.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/acrylic-4.jpg" loading="lazy" decoding="async" alt="카페와 헤어살롱 간판이 함께 있는 건물 전경" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-</div>
-</div>
-<div class="kind-slides" data-kind="flex" style="height:100%" hidden>
-<div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/flex-1.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/flex-1.jpg" loading="lazy" decoding="async" alt="팀코리아 대형 실사 출력 판넬" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-</div>
-</div>
-<div class="kind-slides" data-kind="blade" style="height:100%" hidden>
-<div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/blade-1.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/blade-1.jpg" loading="lazy" decoding="async" alt="미르미르 디자인 돌출 간판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/blade-2.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/blade-2.jpg" loading="lazy" decoding="async" alt="미르미르 디자인 돌출 간판 다른 각도" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-</div>
-</div>
-<div class="kind-slides" data-kind="indoor" style="height:100%" hidden>
-<div class="track" style="display:flex;height:100%;transform:translateX(0%)">
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-4.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-4.jpg" loading="lazy" decoding="async" alt="투오브어스 실내 후광 입체 로고" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-7.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-7.jpg" loading="lazy" decoding="async" alt="공연장 무대 위 네온 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-6.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-6.jpg" loading="lazy" decoding="async" alt="위드봄산부인과 입구 후광 입체 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-1.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-1.jpg" loading="lazy" decoding="async" alt="미술학원 입구 벽면 입체 문자 사인과 창문 그래픽 시트" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-5.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-5.jpg" loading="lazy" decoding="async" alt="알바트로스 사무실 벽면 로고 시공 중인 박현우 대표" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-8.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-8.jpg" loading="lazy" decoding="async" alt="335 키친 실내 입체 문자 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-9.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-9.jpg" loading="lazy" decoding="async" alt="주짓수 체육관 벽면 로고와 입체 문자" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-10.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-10.jpg" loading="lazy" decoding="async" alt="베트남 식당 헤어라인 스테인리스 명판" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-2.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-2.jpg" loading="lazy" decoding="async" alt="사무실 인조잔디 벽면 입체 로고 사인" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-<div style="flex:0 0 100%;height:100%;position:relative;overflow:hidden;background:#1C2F52"><img src="assets/images/indoor-3.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)"><img src="assets/images/indoor-3.jpg" loading="lazy" decoding="async" alt="전시 부스 벽면 그래픽 시공" draggable="false" style="position:relative;width:100%;height:100%;object-fit:contain;display:block"></div>
-</div>
-</div>
+<div class="kind-slides" data-kind="channel" style="height:100%"><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
+<div class="kind-slides" data-kind="acrylic" style="height:100%" hidden><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
+<div class="kind-slides" data-kind="flex" style="height:100%" hidden><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
+<div class="kind-slides" data-kind="blade" style="height:100%" hidden><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
+<div class="kind-slides" data-kind="aframe" style="height:100%" hidden><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
+<div class="kind-slides" data-kind="film" style="height:100%" hidden><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
+<div class="kind-slides" data-kind="indoor" style="height:100%" hidden><div class="track" style="display:flex;height:100%;transform:translateX(0%)"></div></div>
 </div>
 <p style="margin:0;font-size:15px;color:#C9D0DA">간판 종류를 고르면 그 종류로 작업한 간판을 넘겨 볼 수 있습니다.</p>
 </div>
@@ -574,26 +545,90 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  // 사진 폴더: assets/images/<종류>/1.jpg, 2.jpg … 를 찾아 번호가 큰 것부터 보여줍니다.
+  // 새 사진은 지금 있는 가장 큰 번호 다음 번호로 올리면 자동으로 맨 앞에 나옵니다.
+  var IMG = 'assets/images/', lists = {};
+  function exists(url) {
+    return fetch(url, { method: 'HEAD' }).then(function (r) { return r.ok; }, function () { return false; });
+  }
+  function listFolder(folder) {
+    if (lists[folder]) return lists[folder];
+    var found = [];
+    function batch(start) {
+      var nums = [0, 1, 2, 3, 4, 5].map(function (i) { return start + i; });
+      return Promise.all(nums.map(function (n) { return exists(IMG + folder + '/' + n + '.jpg'); })).then(function (ok) {
+        var any = false;
+        ok.forEach(function (v, i) { if (v) { found.push(nums[i]); any = true; } });
+        return any ? batch(start + 6) : found.sort(function (a, b) { return b - a; });
+      });
+    }
+    return (lists[folder] = batch(1));
+  }
+  // 슬라이드 칸만 먼저 만들고, 사진은 보이는 장과 그 앞뒤 장만 불러옵니다.
+  function fill(track, folder, nums, alt, withBg) {
+    track.innerHTML = '';
+    nums.forEach(function (n) {
+      var d = document.createElement('div'); d.className = 'slide';
+      var src = IMG + folder + '/' + n + '.jpg';
+      d.innerHTML = (withBg ? '<img class="bg" alt="" aria-hidden="true" draggable="false">' : '') +
+        '<img class="fg" alt="' + alt + ' ' + n + '" draggable="false">';
+      $$('img', d).forEach(function (im) { im.setAttribute('data-src', src); });
+      track.appendChild(d);
+    });
+  }
+  // 슬라이드가 화면 가까이 오기 전에는 사진을 하나도 받지 않습니다.
+  var nearIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var c = e.target; c.setAttribute('data-near', '1'); nearIO.unobserve(c);
+      $$('.track', c).forEach(function (t) { if (t.hasAttribute('data-wait')) { var w = +t.getAttribute('data-wait'); t.removeAttribute('data-wait'); loadAround(t, w); } });
+    });
+  }, { rootMargin: '300px 0px' }) : null;
+  if (nearIO) $$('[aria-roledescription="carousel"]').forEach(function (c) { nearIO.observe(c); });
+  function loadAround(track, i) {
+    var car = track.closest('[aria-roledescription="carousel"]');
+    if (nearIO && car && !car.hasAttribute('data-near')) { track.setAttribute('data-wait', i); return; }
+    var slides = $$('.slide', track), n = slides.length;
+    [i, i + 1, i - 1].forEach(function (j) {
+      var sl = slides[(j + n) % n]; if (!sl) return;
+      $$('img[data-src]', sl).forEach(function (im) {
+        im.onload = function () { im.classList.add('on'); };
+        im.decoding = 'async'; im.src = im.getAttribute('data-src'); im.removeAttribute('data-src');
+      });
+    });
+  }
+
   // 간판 종류별 시공 사례 슬라이드
-  function slidesOf(kind) { return $$('.kind-slides[data-kind="' + kind + '"] .track > div'); }
+  function slidesOf(kind) { return $$('.kind-slides[data-kind="' + kind + '"] .slide'); }
   function renderSlider() {
-    var n = slidesOf(state.kind).length || 1;
+    var n = slidesOf(state.kind).length;
     $$('.kind-slides').forEach(function (el) {
       var on = el.getAttribute('data-kind') === state.kind;
       el.hidden = !on;
       var t = $('.track', el);
       if (t) t.style.transform = 'translateX(-' + (on ? state.slide * 100 : 0) + '%)';
+      if (on && t && n) loadAround(t, state.slide);
     });
     if ($('#kind-label')) $('#kind-label').textContent = KINDS[state.kind];
-    $('#slide-no').textContent = state.slide + 1;
+    $('#slide-no').textContent = n ? state.slide + 1 : 0;
     $('#slide-total').textContent = n;
   }
-  $$('.pill[data-kind]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.kind = b.getAttribute('data-kind'); state.slide = 0;
-      $$('.pill[data-kind]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      renderSlider();
+  function showKind(kind) {
+    state.kind = kind; state.slide = 0;
+    $$('.pill[data-kind]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-kind') === kind ? 'true' : 'false'); });
+    var box = $('.kind-slides[data-kind="' + kind + '"]');
+    if (box.getAttribute('data-filled')) { renderSlider(); return; }
+    renderSlider();
+    listFolder(kind).then(function (nums) {
+      fill($('.track', box), kind, nums, KINDS[kind] + ' 시공 사례', true);
+      box.setAttribute('data-filled', '1');
+      if (state.kind === kind) renderSlider();
     });
+  }
+  $$('.pill[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () { showKind(b.getAttribute('data-kind')); });
+    // 사진이 한 장이라도 있는 종류만 버튼을 보여줍니다.
+    listFolder(b.getAttribute('data-kind')).then(function (nums) { b.hidden = !nums.length; });
   });
   function go(i) { var n = slidesOf(state.kind).length || 1; state.slide = (i + n) % n; renderSlider(); }
   $('#slide-prev').addEventListener('click', function () { go(state.slide - 1); });
@@ -630,11 +665,17 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
   $('#quote-reset').addEventListener('click', function () { $('#quote-form-wrap').hidden = false; $('#quote-done').hidden = true; });
 
   // 사장님 작업 사진 슬라이드
-  var about = 0, aboutN = $$('#about .track > div').length || 1, aboutLast = Date.now();
-  if ($('#about-total')) $('#about-total').textContent = aboutN;
+  var about = 0, aboutN = 1, aboutLast = Date.now();
+  listFolder('about').then(function (nums) {
+    var t = $('#about .track');
+    fill(t, 'about', nums, '박현우 대표 작업 사진', false);
+    aboutN = nums.length || 1;
+    $('#about-total').textContent = nums.length;
+    aboutGo(0);
+  });
   function aboutGo(i) {
     about = (i + aboutN) % aboutN;
-    var t = $('#about .track'); if (t) t.style.transform = 'translateX(-' + about * 100 + '%)';
+    var t = $('#about .track'); if (t) { t.style.transform = 'translateX(-' + about * 100 + '%)'; if ($('.slide', t)) loadAround(t, about); }
     $('#about-no').textContent = about + 1;
     aboutLast = Date.now();
   }
@@ -740,7 +781,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
     }, { rootMargin: '-80px 0px -65% 0px' });
     ['about', 'process', 'reviews', 'quote', 'area'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
-  renderSlider();
+  showKind('channel');
 })();
 
 </script>
