@@ -96,7 +96,7 @@ extra='''<style>
 # 검색 엔진용 업체 정보. 구글 규정상 당근 후기 별점은 넣지 않는다(다른 사이트 후기 옮겨 적기 금지).
 # 영업 지역이 늘면 AREAS에 추가한다.
 import json
-AREAS=['서울특별시','경기도 고양시']
+AREAS=['서울특별시','경기도 고양시','경기도 파주시','경기도 광명시']
 LD=json.dumps({
  '@context':'https://schema.org','@type':'LocalBusiness','@id':'https://signhero.co.kr/#business',
  'name':'간판히어로','url':'https://signhero.co.kr/','telephone':'+82-10-3886-0990','email':'signhero@naver.com',
