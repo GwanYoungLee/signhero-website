@@ -764,21 +764,25 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   draggable($('#quote [aria-roledescription="carousel"]'), function () { return $('.kind-slides:not([hidden]) .track'); }, function () { return state.slide; },
     function () { go(state.slide - 1); }, function () { go(state.slide + 1); });
 
-  // 3초마다 자동으로 넘기기. 마우스를 올리거나, 끄는 중이거나, 화면 밖이거나, 움직임 줄이기 설정이면 멈춥니다.
+  // 3초마다 자동으로 넘기기.
+  // 멈추는 경우: 마우스를 사진 위에 올렸을 때, 손가락으로 끄는 동안, 키보드로 버튼을 고르고 있을 때, 화면 밖이거나 다른 탭일 때.
+  // 손가락으로 만지거나 버튼을 누른 뒤에는 3초 쉬고 다시 넘어갑니다.
+  // 휴대폰·PC의 '동작 줄이기' 설정이 켜져 있어도 넘기되, 미끄러지는 효과 없이 바로 바뀝니다.
   (function () {
-    var box = $('#about [aria-roledescription="carousel"]'), held = false, inView = false;
-    var reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    box.addEventListener('mouseenter', function () { held = true; });
-    box.addEventListener('mouseleave', function () { held = false; aboutLast = Date.now(); });
-    box.addEventListener('focusin', function () { held = true; });
-    box.addEventListener('focusout', function () { held = false; });
-    box.addEventListener('pointerdown', function () { held = true; });
-    box.addEventListener('pointerup', function () { if (!box.matches(':hover')) held = false; aboutLast = Date.now(); });
+    var box = $('#about [aria-roledescription="carousel"]'), hover = false, drag = false, kbd = false, inView = false;
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; aboutLast = Date.now(); } });
+    box.addEventListener('pointerdown', function () { drag = true; });
+    function release() { drag = false; aboutLast = Date.now(); }
+    box.addEventListener('pointerup', release);
+    box.addEventListener('pointercancel', release);
+    box.addEventListener('focusin', function (e) { kbd = !!(e.target.matches && e.target.matches(':focus-visible')); });
+    box.addEventListener('focusout', function () { kbd = false; });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !inView) aboutLast = Date.now(); inView = v; }, { threshold: 0.4 }).observe(box);
     } else { inView = true; }
     setInterval(function () {
-      if (held || !inView || document.hidden || reduce.matches) return;
+      if (hover || drag || kbd || !inView || document.hidden) return;
       if (Date.now() - aboutLast < 3000) return;
       aboutGo(about + 1);
       var pl = $('.spill', box); if (pl && pl.classList.contains('fade')) refade(pl);
