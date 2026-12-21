@@ -65,6 +65,46 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 .fl2{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;font-size:15px}
 .fa{color:#DCE1E8;text-decoration:none;transition:color .15s}.fa:hover{color:#FFFFFF !important;text-decoration:underline;text-underline-offset:4px}
 .ftel{display:inline-block;margin-top:14px;font-size:26px;font-weight:700;letter-spacing:-0.5px;color:#FFFFFF;text-decoration:none}.ftel:hover{color:#FFFFFF !important;text-decoration:underline;text-underline-offset:6px}
+.mbar{display:none}
+@media (max-width:767px){
+section:not(.hero):not([aria-labelledby="when"]){padding-top:64px !important;padding-bottom:64px !important}
+section[aria-labelledby="when"]{padding-bottom:64px !important}
+section h2{font-size:30px !important;letter-spacing:-.6px !important;line-height:1.3 !important;text-wrap:balance}
+.hero{padding:40px 20px 48px !important}
+.hero h1{font-size:38px !important;letter-spacing:-1.2px !important;margin-bottom:18px !important}
+.hero h1+p{font-size:17px !important;margin-bottom:28px !important}
+.hero>div:first-child{gap:28px !important}
+.hcta{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;width:100%}
+.hcta a{text-align:center;white-space:nowrap;padding:14px 6px !important;font-size:clamp(14px,4vw,16px) !important;min-height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.hcta a:first-child{grid-column:1 / -1}
+.hlogo{order:-1;justify-content:flex-start !important}
+.hlogo img{max-width:168px !important}
+.hstats{margin-top:40px !important;grid-template-columns:1fr !important}
+.hstats>div{padding:18px 0 !important;border-left:0 !important;border-bottom:1px solid #DDE1E6}
+.hstats>div:last-child{border-bottom:0}
+.when{gap:12px !important}.when>div{padding:22px 22px !important}
+.when>div p:first-child{font-size:19px !important}
+.rv,.recent{columns:auto !important;display:flex !important;gap:12px !important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 8px;scroll-padding:0 24px;scrollbar-width:none;align-items:flex-start;overscroll-behavior-x:contain}
+.rv::-webkit-scrollbar,.recent::-webkit-scrollbar,.kinds::-webkit-scrollbar{display:none}
+.rv>figure{flex:0 0 84%;margin:0 !important;scroll-snap-align:start;padding:24px !important;box-sizing:border-box}
+.rv blockquote{font-size:16px !important;line-height:1.7 !important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.rv figure.open blockquote{-webkit-line-clamp:unset;display:block}
+.rvmore{font:inherit;font-size:14px;font-weight:700;color:#13233F;background:none;border:0;padding:6px 0;margin-top:-10px;align-self:flex-start;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.recent>img{flex:0 0 82%;width:82% !important;scroll-snap-align:start}
+.kinds{flex-wrap:nowrap !important;overflow-x:auto;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+.kinds>*{flex:0 0 auto}
+.gu{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:6px !important;font-size:14px !important}
+.gu li{padding:8px 2px !important}
+#process ol>li{row-gap:0}
+header .cta{display:none}
+.mbar{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid #E3E6EA;box-shadow:0 -4px 16px rgba(19,35,63,.08);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.mbar.away{transform:translateY(110%)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+.mb2{background:#F1F3F6;color:#13233F}.mb1{background:#C62A35;color:#FFFFFF}
+.mbar a:active{transform:scale(.97)}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (max-width:767px) and (prefers-reduced-motion: reduce){.mbar{transition:none}}
 </style>
 <style>
 .pill{font:inherit;font-size:15px;padding:10px 16px;min-height:44px;border-radius:6px;cursor:pointer;border:1px solid #3A4A66;background:transparent;color:#FFFFFF;font-weight:500}
@@ -113,23 +153,23 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 </div>
 </header>
 
-<section id="top" style="padding:80px 24px 64px">
+<section id="top" class="hero" style="padding:80px 24px 64px">
 <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
 <div style="flex:1 1 520px;min-width:0">
 <p style="margin:0 0 20px;font-weight:700;color:#C62A35;font-size:16px">간판 경력 12년차, 국가공인 옥외광고사</p>
 <h1 style="margin:0 0 24px;font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.15;letter-spacing:-2px">제대로,<br>제 값 하는 간판을<br>만들어 답니다.</h1>
 <p style="margin:0 0 36px;max-width:30em;font-size:19px;color:#4A5568">실측부터 디자인, 자재 발주, 운반, 시공, 사후 수정까지 대표가 모두 직접 책임집니다. 서울 전 지역은 물론 경기도까지 찾아갑니다.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div class="hcta" style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="#quote" style="background:#C62A35;color:#FFFFFF;font-weight:700;font-size:17px;text-decoration:none;padding:16px 28px;border-radius:6px">무료 견적 받기</a>
 <a href="tel:01038860990" style="background:#FFFFFF;color:#13233F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 27px;border-radius:6px;border:1px solid #13233F">전화 010-3886-0990</a>
 <a href="https://open.kakao.com/o/sA6rMTMe" style="background:#FFFFFF;color:#13233F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 27px;border-radius:6px;border:1px solid #13233F">카카오톡 문의</a>
 </div>
 </div>
-<div style="flex:0 1 460px;min-width:0;display:flex;justify-content:center">
+<div class="hlogo" style="flex:0 1 460px;min-width:0;display:flex;justify-content:center">
 <img class="logo-in" src="assets/logo.png" alt="간판히어로 로고" style="width:100%;max-width:460px;height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(19,35,63,.18))">
 </div>
 </div>
-<div style="max-width:1200px;margin:64px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid #DDE1E6">
+<div class="hstats" style="max-width:1200px;margin:64px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid #DDE1E6">
 <div style="padding:24px 24px 0 0"><p style="margin:0 0 4px;font-weight:700;font-size:20px">1년 이내 A/S 0건</p><p style="margin:0;color:#4A5568;font-size:16px">지금까지 시공한 간판 중 1년 안에 A/S가 생긴 곳이 한 곳도 없습니다.</p></div>
 <div style="padding:24px 24px 0 24px;border-left:1px solid #DDE1E6"><p style="margin:0 0 4px;font-weight:700;font-size:20px">KBS·MBN 방송 출연</p><p style="margin:0;color:#4A5568;font-size:16px">KBS 생생정보, MBN 생생정보마당에 젊은 간판 사장님으로 소개됐습니다.</p></div>
 <div style="padding:24px 0 0 24px;border-left:1px solid #DDE1E6"><p style="margin:0 0 4px;font-weight:700;font-size:20px">처음부터 끝까지 한 사람</p><p style="margin:0;color:#4A5568;font-size:16px">서른 살 청년 대표가 제작과 시공을 모두 직접 합니다.</p></div>
@@ -139,7 +179,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <section aria-labelledby="when" style="padding:0 24px 96px">
 <div style="max-width:1200px;margin:0 auto">
 <h2 id="when" style="margin:0 0 32px;font-weight:700;font-size:40px;letter-spacing:-1px">간판히어로가 필요한 순간</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<div class="when" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
 <div style="background:#F1F3F6;border-radius:16px;padding:32px"><p style="margin:0 0 8px;font-weight:700;font-size:22px">새 가게를 열 때</p><p style="margin:0;color:#4A5568">오픈하는 가게에 예쁘고 튼튼한 간판을 달고 싶으실 때.</p></div>
 <div style="background:#F1F3F6;border-radius:16px;padding:32px"><p style="margin:0 0 8px;font-weight:700;font-size:22px">간판이 낡았을 때</p><p style="margin:0;color:#4A5568">가게의 얼굴인 간판이 너무 낡아 교체하고 싶으실 때.</p></div>
 <div style="background:#F1F3F6;border-radius:16px;padding:32px"><p style="margin:0 0 8px;font-weight:700;font-size:22px">썬팅과 실내 사인물</p><p style="margin:0;color:#4A5568">유리창 썬팅이나 매장 안 사인물 작업이 필요하실 때.</p></div>
@@ -291,7 +331,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <div><h2 style="margin:0 0 8px;font-weight:700;font-size:40px;letter-spacing:-1px">사장님들이 남긴 후기</h2><p style="margin:0;color:#4A5568">당근에 남겨주신 후기 10개, 모두 별점 5점입니다.</p></div>
 <a href="https://www.daangn.com/kr/local-profile/%EA%B0%84%ED%8C%90%ED%9E%88%EC%96%B4%EB%A1%9C-wrpeonzy1jg2/" style="font-weight:700;font-size:16px">당근에서 후기 전체 보기</a>
 </div>
-<div style="columns:3 300px;column-gap:20px">
+<div class="rv" style="columns:3 300px;column-gap:20px">
 <figure style="margin:0 0 20px;break-inside:avoid;background:#FFFFFF;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
 <p style="margin:0;font-size:14px;font-weight:700;color:#C62A35" aria-label="별점 5점 만점에 5.0점">★★★★★ 5.0</p>
 <blockquote style="margin:0;font-size:17px;line-height:1.75;white-space:pre-line">신사동에서 15년간 운영해 온 블럭방입니다!
@@ -391,7 +431,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <h2 style="margin:0;font-weight:700;font-size:40px;letter-spacing:-1px">최근에 단 간판</h2>
 <a href="https://instagram.com/sign_hero_" style="font-weight:700;font-size:16px">인스타그램에서 더 보기</a>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div class="recent" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
 <img loading="lazy" decoding="async" src="assets/images/channel/6.jpg" alt="PE QUODS 후광 채널 간판 야간 점등" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
 <img loading="lazy" decoding="async" src="assets/images/acrylic/4.jpg" alt="치즈당 카스텔라 전문점 대형 판 간판" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
 <img loading="lazy" decoding="async" src="assets/images/indoor/10.jpg" alt="투오브어스 실내 후광 입체 로고" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px;display:block">
@@ -437,7 +477,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
 <h2 style="margin:0;font-weight:700;font-size:40px;letter-spacing:-1px">시공 사례</h2>
 </div>
-<div role="group" aria-label="간판 종류" style="display:flex;flex-wrap:wrap;gap:8px">
+<div role="group" aria-label="간판 종류" class="kinds" style="display:flex;flex-wrap:wrap;gap:8px">
 <button type="button" class="pill" data-kind="channel" aria-pressed="true">채널 간판</button>
 <button type="button" class="pill" data-kind="acrylic" aria-pressed="false" hidden>아크릴 간판</button>
 <button type="button" class="pill" data-kind="flex" aria-pressed="false" hidden>플렉스 간판</button>
@@ -473,7 +513,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 <p style="margin:0;max-width:28em;color:#4A5568">서울은 거의 모든 구에 가고, 경기도도 출장 설치합니다. 사무실은 경기도 고양시 일산에 있습니다. 지역이 애매하면 편하게 물어봐 주세요.</p>
 </div>
 <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
-<div style="border-top:2px solid #13233F;padding-top:16px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px"><p style="margin:0;font-weight:700;font-size:22px">서울</p><p style="margin:0;font-size:15px;color:#4A5568">25개 구</p></div><ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;font-size:15px;font-weight:500">
+<div style="border-top:2px solid #13233F;padding-top:16px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px"><p style="margin:0;font-weight:700;font-size:22px">서울</p><p style="margin:0;font-size:15px;color:#4A5568">25개 구</p></div><ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;font-size:15px;font-weight:500" class="gu">
 <li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강남구</li>
 <li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강동구</li>
 <li style="background:#F1F3F6;border-radius:8px;padding:8px 10px;text-align:center">강북구</li>
@@ -539,6 +579,11 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 </div>
 </div>
 </footer>
+<nav class="mbar" aria-label="빠른 문의">
+<a class="mb2" href="tel:01038860990"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>전화</a>
+<a class="mb2" href="https://open.kakao.com/o/sA6rMTMe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>카카오톡</a>
+<a class="mb1" href="#quote">무료 견적 받기</a>
+</nav>
 
 </div>
 <script>
@@ -782,6 +827,34 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
       });
     }, { rootMargin: '-80px 0px -65% 0px' });
     ['about', 'process', 'reviews', 'quote', 'area'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  // 휴대폰: 긴 후기는 7줄까지만 보이고 "더 보기"로 펼칩니다.
+  var narrow = window.matchMedia('(max-width: 767px)');
+  $$('.rv > figure').forEach(function (f) {
+    var q = $('blockquote', f); if (!q) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rvmore'; b.textContent = '더 보기'; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () {
+      var open = f.classList.toggle('open');
+      b.textContent = open ? '접기' : '더 보기'; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    q.insertAdjacentElement('afterend', b);
+    function check() { b.hidden = !narrow.matches || (!f.classList.contains('open') && q.scrollHeight <= q.clientHeight + 2); }
+    check(); window.addEventListener('resize', check);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+  });
+
+  // 휴대폰 아래 고정 버튼: 견적 폼이나 맨 아래 연락처가 보일 때는 숨깁니다.
+  var bar = $('.mbar');
+  if (bar && 'IntersectionObserver' in window) {
+    var seen = {};
+    var bio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.tagName + (e.target.id || '')] = e.isIntersecting; });
+      var hide = Object.keys(seen).some(function (k) { return seen[k]; });
+      bar.classList.toggle('away', hide);
+    }, { rootMargin: '0px 0px -30% 0px' });
+    var form = $('#quote form') || $('#quote'); if (form) bio.observe(form);
+    var ft = $('footer'); if (ft) bio.observe(ft);
   }
   showKind('channel');
 })();
