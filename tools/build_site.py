@@ -93,15 +93,29 @@ extra='''<style>
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .nl[aria-current="location"]{color:#13233F;font-weight:600;border-bottom-color:#C62A35}
 </style>'''
+# 검색 엔진용 업체 정보. 구글 규정상 당근 후기 별점은 넣지 않는다(다른 사이트 후기 옮겨 적기 금지).
+# 영업 지역이 늘면 AREAS에 추가한다.
+import json
+AREAS=['서울특별시','경기도 고양시']
+LD=json.dumps({
+ '@context':'https://schema.org','@type':'LocalBusiness','@id':'https://signhero.co.kr/#business',
+ 'name':'간판히어로','url':'https://signhero.co.kr/','telephone':'+82-10-3886-0990','email':'signhero@naver.com',
+ 'description':'간판 실측, 디자인, 제작, 시공, 사후 관리를 대표가 직접 하는 간판 업체',
+ 'logo':'https://signhero.co.kr/assets/logo.png','image':'https://signhero.co.kr/assets/images/channel/6.jpg',
+ 'founder':{'@type':'Person','name':'박현우','jobTitle':'옥외광고사'},
+ 'address':{'@type':'PostalAddress','addressCountry':'KR','addressRegion':'경기도','addressLocality':'고양시 일산동구'},
+ 'areaServed':[{'@type':'AdministrativeArea','name':a} for a in AREAS],
+ 'sameAs':['https://www.youtube.com/channel/UCaWlb8SKNYlGlhd9FUQsAcQ','https://instagram.com/sign_hero_','https://www.daangn.com/kr/local-profile/%EA%B0%84%ED%8C%90%ED%9E%88%EC%96%B4%EB%A1%9C-wrpeonzy1jg2/'],
+},ensure_ascii=False)
 js=open('tools/site_script.js',encoding='utf-8').read()
 page=f'''<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>간판히어로 | 서울·경기 간판 제작 설치</title>
-<meta name="description" content="간판 경력 12년차 국가공인 옥외광고사가 실측부터 디자인, 제작, 시공, 사후 관리까지 직접 합니다. 서울 전 지역, 경기도 출장 설치.">
-<meta property="og:title" content="간판히어로 | 서울·경기 간판 제작 설치">
+<title>간판히어로 | 일산·고양·서울 간판 제작, 무료 간판 견적</title>
+<meta name="description" content="일산·고양 간판 제작, 무료 간판 견적. 경력 12년차 국가공인 옥외광고사가 실측부터 디자인, 제작, 시공, 사후 관리까지 직접 합니다. 서울 전 지역, 경기도 출장 설치.">
+<meta property="og:title" content="간판히어로 | 일산·고양·서울 간판 제작, 무료 간판 견적">
 <meta property="og:description" content="제대로, 제 값 하는 간판을 만들어 답니다. 1년 이내 A/S 0건.">
 <meta property="og:image" content="https://signhero.co.kr/assets/logo.png">
 <meta property="og:url" content="https://signhero.co.kr/">
@@ -111,6 +125,7 @@ page=f'''<!doctype html>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJB4HYRDQR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-PJB4HYRDQR');</script>
 <meta name="google-site-verification" content="mZ5IyQ5RM0ry7IuOvPlmMzkcKR9h2STs3NPbPWPmYjk">
+<script type="application/ld+json">{LD}</script>
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {css.strip()}
