@@ -642,20 +642,20 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
   // 지금 주소는 테스트용입니다. 정식 배포 주소가 생기면 이 줄만 바꾸면 됩니다.
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7h1Ogu-yQIOm8DQiuoRXDX1EDHN8nnekJjQqdJhIqjXujcJWlfg80K7hAz5vvzapBQQ/exec';
 
-  var form = $('#quote-form'), err = $('#quote-error'), btn = $('#quote-submit');
+  var form = $('#quote-form'), err = $('#quote-error'), btn = $('#quote-submit'), openedAt = Date.now();
   function showError(t) { err.textContent = t; err.hidden = false; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
     var name = f.namedItem('name').value.trim(), tel = f.namedItem('tel').value.trim();
     if (!name || !tel) { showError('성함과 연락처를 적어주세요.'); return; }
-    if (tel.replace(/[^0-9]/g, '').length < 9) { showError('연락처를 다시 확인해 주세요.'); return; }
+    if (!/^(01[016789]\d{7,8}|0\d{8,10})$/.test(tel.replace(/[^0-9]/g, ''))) { showError('연락처를 다시 확인해 주세요. 예: 010-1234-5678'); return; }
     if (!SCRIPT_URL) { showError('지금은 온라인 접수를 준비 중입니다. 010-3886-0990으로 전화나 문자 주세요.'); return; }
     err.hidden = true; btn.disabled = true; btn.textContent = '보내는 중…';
     var body = new URLSearchParams({
       name: name, shop: f.namedItem('shop').value.trim(), tel: tel,
       message: f.namedItem('message').value.trim(), website: f.namedItem('hp_k7').value,
-      page: location.href
+      page: location.href, t: String(Date.now() - openedAt)
     });
     fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
