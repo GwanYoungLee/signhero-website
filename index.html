@@ -47,7 +47,7 @@ a{color:#13233F}a:hover{color:#C62A35}
 @media (min-width:960px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-@media (prefers-reduced-motion: reduce){.logo-in{animation:none}.track{transition:none}}
+@media (prefers-reduced-motion: reduce){.logo-in{animation:none}}
 .fgrid{display:grid;gap:40px 32px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:600px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbrand{grid-column:1 / -1}}
 @media (min-width:960px){.fgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px}.fbrand{grid-column:auto}}
@@ -767,7 +767,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   // 3초마다 자동으로 넘기기.
   // 멈추는 경우: 마우스를 사진 위에 올렸을 때, 손가락으로 끄는 동안, 키보드로 버튼을 고르고 있을 때, 화면 밖이거나 다른 탭일 때.
   // 손가락으로 만지거나 버튼을 누른 뒤에는 3초 쉬고 다시 넘어갑니다.
-  // 휴대폰·PC의 '동작 줄이기' 설정이 켜져 있어도 넘기되, 미끄러지는 효과 없이 바로 바뀝니다.
+  // 휴대폰·PC의 '동작 줄이기' 설정이 켜져 있어도 똑같이 옆으로 미끄러지며 넘어갑니다.
   (function () {
     var box = $('#about [aria-roledescription="carousel"]'), hover = false, drag = false, kbd = false, inView = false;
     box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
